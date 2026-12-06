@@ -1,0 +1,14 @@
+<resources>
+    <string name="player_change_source">再生元を変更</string>
+    <string name="player_subtitles">字幕</string>
+    <string name="subtitle_auto">自動</string>
+    <string name="subtitle_off">オフ</string>
+    <string name="subtitle_track">トラック %1$d</string>
+    <string name="subtitle_named_track">トラック %1$d · %2$s</string>
+    <string name="subtitle_selected">選択中</string>
+    <string name="subtitle_no_supported_tracks">この映像には対応する字幕トラックがありません。</string>
+    <string name="subtitle_choice_unavailable">その字幕トラックは利用できません。別のトラックを選択してください。</string>
+    <string name="subtitle_bitmap_unsupported">画像形式の字幕には対応していません。</string>
+    <string name="subtitle_format_unsupported">対応していない字幕形式です。</string>
+    <string name="subtitle_image_cues_hidden">このトラックの画像字幕は表示されません。</string>
+</resources>

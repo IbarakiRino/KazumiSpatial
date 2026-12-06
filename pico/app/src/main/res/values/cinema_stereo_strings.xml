@@ -1,0 +1,8 @@
+<resources>
+    <string name="stereo_toggle_label">2D → 3D</string>
+    <string name="cinema_stereo_enable">Enable 2D to 3D</string>
+    <string name="cinema_stereo_disable">Disable 2D to 3D</string>
+    <string name="cinema_stereo_warming">Starting 2D to 3D…</string>
+    <string name="cinema_stereo_format">2D to 3D is available for unprotected SDR video.</string>
+    <string name="cinema_stereo_fallback">3D processing could not start. Playing in 2D.</string>
+</resources>

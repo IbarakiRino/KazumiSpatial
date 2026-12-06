@@ -1,0 +1,8 @@
+<resources>
+    <string name="stereo_toggle_label">2D → 3D</string>
+    <string name="cinema_stereo_enable">2D から 3D への変換をオン</string>
+    <string name="cinema_stereo_disable">2D から 3D への変換をオフ</string>
+    <string name="cinema_stereo_warming">2D から 3D への変換を起動中…</string>
+    <string name="cinema_stereo_format">2D から 3D への変換は保護されていない SDR 動画で使えます。</string>
+    <string name="cinema_stereo_fallback">立体変換を開始できませんでした。2D で再生します。</string>
+</resources>

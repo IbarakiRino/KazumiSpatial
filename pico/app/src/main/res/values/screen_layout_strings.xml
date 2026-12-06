@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_layout">Screen layout</string>
+    <string name="screen_shared_scale_percent">Size · %1$d%%</string>
+    <string name="screen_fit_window">Fit to window</string>
+    <string name="screen_placement">Placement</string>
+    <string name="screen_placement_left">Left</string>
+    <string name="screen_placement_center">Center</string>
+    <string name="screen_placement_right">Right</string>
+    <string name="screen_reset_layout">Reset screen layout</string>
+    <string name="screen_layout_failed">Could not update the screen layout.</string>
+</resources>

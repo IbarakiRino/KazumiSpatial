@@ -1,0 +1,8 @@
+<resources>
+    <string name="cinema_use_flat_screen">平面スクリーンに切り替え</string>
+    <string name="cinema_use_curved_screen">曲面スクリーンに切り替え</string>
+    <string name="cinema_screen_shape_failed">スクリーンの形状を変更できませんでした。</string>
+    <string name="cinema_use_spatial_danmaku">空間コメントを周囲に表示</string>
+    <string name="cinema_use_screen_danmaku">コメントを画面内に表示</string>
+    <string name="cinema_spatial_danmaku_unavailable">空間コメントを利用できないため、コメントを画面内に表示します。</string>
+</resources>

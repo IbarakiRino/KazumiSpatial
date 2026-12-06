@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cinema_theme_architectural_auditorium">シネマホール · 3D</string>
+    <string name="cinema_projection_mounted">映像はシアターのスクリーンに合わせて表示されます。</string>
+    <string name="cinema_theme_classical_music_hall">クラシック音楽堂 · 360°</string>
+    <string name="cinema_theme_marble_hall">大理石のアーチホール · 360°</string>
+    <string name="cinema_theme_home_theater">ホームシアター</string>
+    <string name="cinema_theme_grand_cinema">大劇場</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="cinema_use_flat_screen">切换平面屏幕</string>
+    <string name="cinema_use_curved_screen">切换曲面屏幕</string>
+    <string name="cinema_screen_shape_failed">无法切换屏幕形状。</string>
+    <string name="cinema_use_spatial_danmaku">环绕空间弹幕</string>
+    <string name="cinema_use_screen_danmaku">屏幕内显示弹幕</string>
+    <string name="cinema_spatial_danmaku_unavailable">空间弹幕不可用，弹幕将在屏幕内显示。</string>
+</resources>

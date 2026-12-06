@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- Hive settings contain WebDAV credentials, including during compaction. -->
+    <exclude domain="file" path="hive/setting.hive" />
+    <exclude domain="file" path="hive/setting.hivec" />
+</full-backup-content>

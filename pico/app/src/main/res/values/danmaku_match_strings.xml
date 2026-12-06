@@ -1,0 +1,13 @@
+<resources>
+    <string name="danmaku_choose_match">Choose a DanDanPlay episode</string>
+    <string name="danmaku_watch_context">Now watching %1$s · %2$s</string>
+    <string name="danmaku_search_another">Search for another title</string>
+    <string name="danmaku_search_title">Title on DanDanPlay</string>
+    <string name="danmaku_match_loading">Looking up DanDanPlay…</string>
+    <string name="danmaku_match_failed">Could not load matches from DanDanPlay.</string>
+    <string name="danmaku_anime_empty">No titles found.</string>
+    <string name="danmaku_episode_empty">No episodes found.</string>
+    <string name="danmaku_search_more">Narrow your search to see more specific results.</string>
+    <string name="danmaku_change_match">Change comments source</string>
+    <string name="danmaku_close_match">Close episode picker</string>
+</resources>

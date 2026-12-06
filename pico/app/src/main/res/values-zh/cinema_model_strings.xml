@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cinema_theme_architectural_auditorium">典雅影厅 · 3D</string>
+    <string name="cinema_projection_mounted">画面适配影厅的实体银幕。</string>
+    <string name="cinema_theme_classical_music_hall">古典音乐厅 · 360°</string>
+    <string name="cinema_theme_marble_hall">大理石拱厅 · 360°</string>
+    <string name="cinema_theme_home_theater">家庭影院</string>
+    <string name="cinema_theme_grand_cinema">巨幕影厅</string>
+</resources>

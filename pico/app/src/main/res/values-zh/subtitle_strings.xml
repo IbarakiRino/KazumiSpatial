@@ -1,0 +1,14 @@
+<resources>
+    <string name="player_change_source">切换片源</string>
+    <string name="player_subtitles">字幕</string>
+    <string name="subtitle_auto">自动</string>
+    <string name="subtitle_off">关闭</string>
+    <string name="subtitle_track">轨道 %1$d</string>
+    <string name="subtitle_named_track">轨道 %1$d · %2$s</string>
+    <string name="subtitle_selected">已选中</string>
+    <string name="subtitle_no_supported_tracks">此视频没有可用的字幕轨道。</string>
+    <string name="subtitle_choice_unavailable">该字幕轨道不可用，请选择其他轨道。</string>
+    <string name="subtitle_bitmap_unsupported">暂不支持显示图像字幕。</string>
+    <string name="subtitle_format_unsupported">暂不支持此字幕格式。</string>
+    <string name="subtitle_image_cues_hidden">该轨道中的图像字幕已隐藏。</string>
+</resources>

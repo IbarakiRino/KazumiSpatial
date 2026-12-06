@@ -1,0 +1,31 @@
+<resources>
+    <string name="poc_fixture_m01">M01 MP4 · H.264 1080p24</string>
+    <string name="poc_fixture_m02">M02 HLS · H.264 1080p30</string>
+    <string name="poc_shared">共享空间</string>
+    <string name="poc_cinema">全空间影院</string>
+    <string name="poc_waiting_surface">正在连接视频输出…</string>
+    <string name="poc_waiting_play">视频输出已就绪，选择播放开始观看。</string>
+    <string name="poc_buffering">正在缓冲…</string>
+    <string name="poc_ready">样片已就绪</string>
+    <string name="poc_ended">样片播放结束</string>
+    <string name="poc_playback_failed">播放失败，选择播放重试。</string>
+    <string name="poc_surface_failed">Spatial SDK 未提供视频输出。</string>
+    <string name="poc_play">播放</string>
+    <string name="poc_pause">暂停</string>
+    <string name="poc_seek">跳到第 5 秒</string>
+    <string name="poc_use_hls">切换到 HLS 样片</string>
+    <string name="poc_use_mp4">切换到 MP4 样片</string>
+    <string name="poc_enter_cinema">进入影院</string>
+    <string name="poc_leave_cinema">返回共享空间</string>
+    <string name="poc_cinema_opening">正在进入影院…</string>
+    <string name="poc_cinema_not_allowed">系统阻止了影院打开。</string>
+    <string name="poc_cinema_open_failed">影院打开失败，请重试。</string>
+    <string name="poc_cinema_close_failed">影院关闭失败，请重试。</string>
+    <string name="pico_player_open">用 PICO 官方播放器打开</string>
+    <string name="pico_player_local_mp4">选择本地 MP4</string>
+    <string name="pico_player_mp4_link">粘贴 MP4 直链</string>
+    <string name="pico_player_open_link">打开链接</string>
+    <string name="pico_player_invalid_link">请输入有效的 HTTP 或 HTTPS MP4 直链。</string>
+    <string name="pico_player_picker_unavailable">无法打开系统文件选择器。</string>
+    <string name="pico_player_unavailable">无法用 PICO 官方播放器打开此视频。</string>
+</resources>

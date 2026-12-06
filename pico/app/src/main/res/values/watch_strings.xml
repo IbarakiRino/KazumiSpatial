@@ -1,0 +1,37 @@
+<resources>
+    <string name="watch_source_options">Source options</string>
+    <string name="watch_source_timeout">The request timed out. Try again or choose another rule.</string>
+    <string name="catalog_episodes">Episodes</string>
+    <string name="catalog_episodes_loading">Loading episodes…</string>
+    <string name="catalog_episodes_failed">Could not load Bangumi episodes.</string>
+    <string name="catalog_no_episodes">No Bangumi episode details available.</string>
+    <string name="catalog_episode_label">%1$s · %2$s</string>
+    <string name="watch_find_sources">Find playback sources</string>
+    <string name="watch_back">Back</string>
+    <string name="watch_requested_episode">Looking for %1$s. Match this against the source’s episode list.</string>
+    <string name="watch_loading_rules">Loading rules…</string>
+    <string name="watch_rules_failed">Could not load your rules.</string>
+    <string name="watch_import_rule">Import a rule</string>
+    <string name="watch_cancel_import">Cancel import</string>
+    <string name="watch_rule_input">Paste Kazumi rule JSON or a rule link</string>
+    <string name="watch_confirm_import">Import</string>
+    <string name="watch_import_failed">Could not import the rule. Check the JSON or rule link.</string>
+    <string name="watch_no_rules">Import a source rule or enable one in rule management.</string>
+    <string name="watch_searching_rule">Searching this source…</string>
+    <string name="watch_no_matches">No matching titles in this source.</string>
+    <string name="watch_loading_episodes">Loading source episodes…</string>
+    <string name="watch_episodes_failed">Could not load episodes from this source.</string>
+    <string name="watch_no_episodes">This source has no episode listings.</string>
+    <string name="watch_resolving">Opening the selected episode…</string>
+    <string name="watch_media_unavailable">Could not play this source. Choose another episode or source.</string>
+    <string name="watch_now_playing">%1$s · %2$s</string>
+    <string name="watch_switch_context">Current episode %1$s · %2$d:%3$02d</string>
+    <string name="watch_force_keep_position">Keep the position even when episode labels differ</string>
+    <string name="watch_stop_search">Stop search</string>
+    <string name="watch_rule_search_failed">Search failed</string>
+    <string name="watch_search_timeout_short">Search timed out</string>
+    <string name="watch_search_cancelled">Search stopped</string>
+    <string name="watch_source_verification_required">Site verification required</string>
+    <string name="watch_more_matches">Show all matches</string>
+    <string name="watch_fewer_matches">Show fewer matches</string>
+</resources>

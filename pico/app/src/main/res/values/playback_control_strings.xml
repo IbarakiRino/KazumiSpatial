@@ -1,0 +1,27 @@
+<resources>
+    <string name="player_media_timeout">Playback timed out. Play again or change source.</string>
+    <string name="player_source_unreachable">The media could not be reached. Play again or change source.</string>
+    <string name="player_format_unsupported">This format is unsupported. Choose another source.</string>
+    <string name="player_seek_position">Playback position</string>
+    <string name="player_position_duration">%1$s / %2$s</string>
+    <string name="player_time_unknown">—:—</string>
+    <string name="player_playback_options">Playback options</string>
+    <string name="player_hide_controls">Hide controls</string>
+    <string name="player_show_controls">Show controls</string>
+    <string name="player_app_volume">App volume</string>
+    <string name="player_volume_percent">App volume %1$d%%</string>
+    <string name="player_playback_speed">Playback speed</string>
+    <string name="player_speed_option">%1$s×</string>
+    <string name="player_audio_tracks">Audio tracks</string>
+    <string name="player_audio_track_number">Audio track %1$d</string>
+    <plurals name="player_audio_channels"><item quantity="one">%1$d channel</item><item quantity="other">%1$d channels</item></plurals>
+    <string name="player_audio_active">Playing</string>
+    <string name="player_skip_points">Intro and credits</string>
+    <string name="player_skip_intro">Skip intro</string>
+    <string name="player_skip_credits">Skip credits</string>
+    <string name="player_mark_intro_end">Mark intro end at %1$s</string>
+    <string name="player_mark_credits_start">Mark credits start at %1$s</string>
+    <string name="player_skip_point_saved">Saved at %1$s</string>
+    <string name="player_clear_skip_points">Clear this episode’s points</string>
+    <string name="player_skip_point_invalid">Choose a time within the episode, with the intro end before the credits.</string>
+</resources>

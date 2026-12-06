@@ -1,0 +1,14 @@
+<resources>
+    <string name="settings_anime4k_original">关闭</string>
+    <string name="settings_anime4k_lightweight">效率档</string>
+    <string name="settings_anime4k_high_quality">质量档</string>
+    <string name="player_anime4k">超分辨率</string>
+    <string name="player_anime4k_preparing">正在准备 Anime4K…</string>
+    <string name="player_anime4k_active">Anime4K 已生效</string>
+    <string name="player_anime4k_stereo">关闭 2D 转 3D 后会恢复 Anime4K</string>
+    <string name="player_anime4k_unsupported">Anime4K 支持无加密的 SDR 视频</string>
+    <string name="player_anime4k_unnecessary">片源分辨率已达到输出分辨率</string>
+    <string name="player_anime4k_failed">Anime4K 启动失败，已恢复原画播放。</string>
+    <string name="player_anime4k_limited">已降低 Anime4K 的处理负载。</string>
+    <string name="player_anime4k_smooth_original">已切回原画，优先保证播放连贯。</string>
+</resources>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_rule_edit">编辑</string>
+    <string name="settings_bulk_rules">批量编辑</string>
+    <string name="settings_rule_select">选择 %1$s</string>
+    <string name="settings_rule_select_all">全选</string>
+    <string name="settings_rule_clear_selection">清空选择</string>
+    <string name="settings_rule_enable_selected">启用所选</string>
+    <string name="settings_rule_disable_selected">停用所选</string>
+    <string name="settings_rule_bulk_done">已更新所选规则。</string>
+    <string name="rule_editor_title">编辑 %1$s</string>
+    <string name="rule_editor_json">规则 JSON</string>
+    <string name="rule_editor_keep_name">保留规则名称以关联原有播放记录。</string>
+    <string name="rule_editor_save">保存规则</string>
+    <string name="rule_editor_saved">规则已保存。</string>
+    <string name="rule_editor_load_failed">无法载入规则定义。</string>
+    <string name="rule_editor_invalid_definition">请输入单个有效的 Kazumi 规则 JSON 对象。</string>
+    <string name="rule_editor_invalid_rule">请检查规则的搜索、分集和播放设置。</string>
+    <string name="rule_editor_rename_error">请恢复原规则名称再保存。</string>
+    <string name="rule_editor_search_hint">搜索测试使用当前草稿，对已保存的规则无影响。</string>
+    <string name="rule_editor_query">搜索词</string>
+    <string name="rule_editor_invalid_query">请输入不超过 256 字符的搜索词。</string>
+    <string name="rule_editor_test">测试搜索</string>
+    <string name="rule_editor_busy_test">规则搜索测试正在进行。</string>
+    <string name="rule_editor_test_success">规则找到了可用结果。</string>
+    <string name="rule_editor_no_matches">规则没有找到可用结果。</string>
+    <string name="rule_editor_test_timeout">视频源搜索超时。</string>
+    <string name="rule_editor_test_verification">站点要求验证。</string>
+    <string name="rule_editor_test_failed">无法完成规则搜索测试。</string>
+    <string name="rule_editor_test_counts">%1$d 条可用结果 · %2$d 条解析提示 · %3$d 毫秒</string>
+</resources>

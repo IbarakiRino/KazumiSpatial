@@ -1,0 +1,8 @@
+<resources>
+    <string name="cinema_theme_current">シアターテーマ · %1$s</string>
+    <string name="cinema_theme_black">ブラック</string>
+    <string name="cinema_theme_matte">マット背景</string>
+    <string name="cinema_theme_midnight">ミッドナイトギャラリー</string>
+    <string name="cinema_theme_amber">アンバーシアター</string>
+    <string name="cinema_theme_unavailable">このテーマを読み込めませんでした。</string>
+</resources>

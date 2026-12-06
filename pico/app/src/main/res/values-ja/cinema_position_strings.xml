@@ -1,0 +1,11 @@
+<resources>
+    <string name="screen_width_meters">スクリーン幅 · %1$.2f m</string>
+    <string name="screen_distance_meters">スクリーンまでの距離 · %1$.2f m</string>
+    <string name="screen_smaller">小さく</string>
+    <string name="screen_larger">大きく</string>
+    <string name="screen_nearer">近づける</string>
+    <string name="screen_farther">遠ざける</string>
+    <string name="cinema_recenter">視界の中央に合わせる</string>
+    <string name="cinema_recenter_failed">ヘッドセットの位置を取得できません。シアターで再試行してください。</string>
+    <string name="cinema_environment">シアター環境</string>
+</resources>

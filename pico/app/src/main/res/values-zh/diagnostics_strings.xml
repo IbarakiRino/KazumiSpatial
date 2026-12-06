@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_rule_error">片源解析 · %1$s · %2$s</string>
+    <string name="diagnostics_rule_search">搜索</string>
+    <string name="diagnostics_rule_episodes">分集列表</string>
+    <string name="diagnostics_rule_media">媒体地址</string>
+    <string name="diagnostics_rule_timeout">超时</string>
+    <string name="diagnostics_rule_unavailable">不可用</string>
+    <string name="diagnostics_title">诊断与关于</string>
+    <string name="diagnostics_build">Kazumi Spatial %1$s · 构建 %2$d</string>
+    <string name="diagnostics_device">设备 %1$s · Android %2$s · API %3$d</string>
+    <string name="diagnostics_unknown">未知</string>
+    <string name="diagnostics_events">最近的播放事件</string>
+    <string name="diagnostics_events_omitted">已省略的早期事件 · %1$d</string>
+    <string name="diagnostics_no_events">暂无播放事件。</string>
+    <string name="diagnostics_surface">视频输出 · %1$s</string>
+    <string name="diagnostics_first_frame">首帧 · %1$s · %2$d 毫秒</string>
+    <string name="diagnostics_playback_error">播放错误 · %1$d</string>
+    <string name="diagnostics_shared">共享空间</string>
+    <string name="diagnostics_cinema">全空间</string>
+    <string name="diagnostics_detached">已断开</string>
+    <string name="diagnostics_export">导出诊断报告</string>
+    <string name="diagnostics_clear">清除诊断</string>
+    <string name="diagnostics_cleared">已清除播放事件。</string>
+    <string name="diagnostics_saving">正在保存报告…</string>
+    <string name="diagnostics_saved">报告已保存。</string>
+    <string name="diagnostics_save_failed">无法保存报告。</string>
+    <string name="diagnostics_picker_unavailable">文件选择器不可用。</string>
+    <string name="diagnostics_about_title">关于</string>
+    <string name="diagnostics_about">Kazumi Spatial 基于 Predidit 的 Kazumi，采用 GNU GPL v3.0 许可证。Bangumi 提供番剧资料，弹弹play 提供可选弹幕。</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+    <string name="danmaku_local_source">ローカル弾幕</string>
+    <string name="danmaku_import_xml">弾幕 XML を読み込む</string>
+    <string name="danmaku_import_shared_space">共有空間の弾幕ボタンから、このエピソードの XML を読み込んでください。</string>
+    <string name="danmaku_import_picker_failed">ファイル選択画面を開けませんでした。</string>
+    <string name="danmaku_import_too_large">弾幕ファイルが大きすぎます。より小さい XML ファイルを選んでください。</string>
+    <string name="danmaku_import_empty">表示できる弾幕が XML にありません。</string>
+    <string name="danmaku_import_invalid">Bilibili の弾幕 XML を読み込めませんでした。</string>
+    <string name="danmaku_online_unavailable_import">オンライン弾幕には DanDanPlay の認可設定が必要です。ローカルの XML ファイルを読み込めます。</string>
+</resources>

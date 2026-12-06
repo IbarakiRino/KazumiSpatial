@@ -1,0 +1,8 @@
+<resources>
+    <string name="stereo_toggle_label">2D 转 3D</string>
+    <string name="cinema_stereo_enable">开启 2D 转 3D</string>
+    <string name="cinema_stereo_disable">关闭 2D 转 3D</string>
+    <string name="cinema_stereo_warming">正在启动 2D 转 3D…</string>
+    <string name="cinema_stereo_format">2D 转 3D 适用于无加密的 SDR 视频。</string>
+    <string name="cinema_stereo_fallback">立体处理启动失败，已恢复 2D 播放。</string>
+</resources>

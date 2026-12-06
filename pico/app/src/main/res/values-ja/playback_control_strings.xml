@@ -1,0 +1,29 @@
+<resources>
+    <string name="player_media_timeout">再生がタイムアウトしました。もう一度再生するか、再生元を変更してください。</string>
+    <string name="player_source_unreachable">メディアに接続できませんでした。もう一度再生するか、再生元を変更してください。</string>
+    <string name="player_format_unsupported">この形式には対応していません。別の再生元を選択してください。</string>
+    <string name="player_seek_position">再生位置</string>
+    <string name="player_position_duration">%1$s / %2$s</string>
+    <string name="player_time_unknown">—:—</string>
+    <string name="player_playback_options">再生オプション</string>
+    <string name="player_hide_controls">操作パネルを隠す</string>
+    <string name="player_show_controls">操作パネルを表示</string>
+    <string name="player_app_volume">アプリの音量</string>
+    <string name="player_volume_percent">アプリの音量 %1$d%%</string>
+    <string name="player_playback_speed">再生速度</string>
+    <string name="player_speed_option">%1$s×</string>
+    <string name="player_audio_tracks">音声トラック</string>
+    <string name="player_audio_track_number">音声トラック %1$d</string>
+    <string name="player_audio_active">再生中</string>
+    <string name="player_skip_points">オープニングとエンディング</string>
+    <string name="player_skip_intro">オープニングをスキップ</string>
+    <string name="player_skip_credits">エンディングをスキップ</string>
+    <string name="player_mark_intro_end">%1$s をオープニングの終了位置に設定</string>
+    <string name="player_mark_credits_start">%1$s をエンディングの開始位置に設定</string>
+    <string name="player_skip_point_saved">%1$s に設定済み</string>
+    <string name="player_clear_skip_points">このエピソードの設定位置を消去</string>
+    <string name="player_skip_point_invalid">エピソード内の時刻を選び、オープニングの終了位置をエンディングより前に設定してください。</string>
+    <plurals name="player_audio_channels">
+        <item quantity="other">%1$d チャンネル</item>
+    </plurals>
+</resources>

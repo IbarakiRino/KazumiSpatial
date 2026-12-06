@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spatial_bridge_title">Kazumi Core Bridge</string>
+    <string name="spatial_bridge_starting">Starting the Kazumi core…</string>
+    <string name="spatial_bridge_ready">The Kazumi core is ready.</string>
+    <string name="spatial_bridge_query">Look up Bangumi subject %1$d</string>
+    <string name="spatial_bridge_loading">Looking up the Bangumi subject…</string>
+    <string name="spatial_bridge_start_failed">The Kazumi core could not start. Reopen this screen to retry.</string>
+    <string name="spatial_bridge_query_failed">The Bangumi lookup failed. You can retry the request.</string>
+    <string name="spatial_bridge_result">%1$d · %2$s</string>
+</resources>

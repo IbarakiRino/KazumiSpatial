@@ -1,0 +1,5 @@
+<resources>
+    <string name="cinema_enable_ambient_light">Enable video ambient light</string>
+    <string name="cinema_disable_ambient_light">Disable video ambient light</string>
+    <string name="cinema_ambient_light_unavailable">Video ambient light is unavailable. Using the theme’s static backdrop.</string>
+</resources>

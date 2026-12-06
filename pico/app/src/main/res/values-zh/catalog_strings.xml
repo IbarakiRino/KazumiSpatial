@@ -1,0 +1,23 @@
+<resources>
+    <string name="catalog_options">目录选项</string>
+    <string name="catalog_continue_watching">继续观看</string>
+    <string name="catalog_discover_cached">正在显示已缓存的番剧</string>
+    <string name="catalog_schedule_date_zone">%1$s · %2$s</string>
+    <string name="catalog_title">番剧目录</string>
+    <string name="catalog_playback_samples">播放样片</string>
+    <string name="catalog_search_placeholder">输入番剧名称</string>
+    <string name="catalog_search">搜索</string>
+    <string name="catalog_search_hint">输入名称搜索 Bangumi。</string>
+    <string name="catalog_search_loading">正在搜索 Bangumi…</string>
+    <string name="catalog_search_failed">Bangumi 搜索失败，请重试。</string>
+    <string name="catalog_no_results">没有匹配的番剧。</string>
+    <string name="catalog_select_title">选择番剧查看详情。</string>
+    <string name="catalog_detail_loading">正在加载详情…</string>
+    <string name="catalog_detail_failed">详情加载失败。</string>
+    <string name="catalog_no_summary">暂无简介。</string>
+    <string name="catalog_back_results">返回搜索结果</string>
+    <string name="catalog_retry">重试</string>
+    <string name="app_language">应用语言</string>
+    <string name="app_language_system">跟随系统</string>
+    <string name="catalog_popular">热门番剧</string>
+</resources>

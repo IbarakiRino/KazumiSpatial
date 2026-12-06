@@ -1,0 +1,9 @@
+<resources>
+    <string name="player_previous_episode">Previous episode</string>
+    <string name="player_next_episode">Next episode</string>
+    <string name="episode_picker_open">Choose episode</string>
+    <string name="episode_picker_current">Current</string>
+    <string name="episode_picker_loading">Opening the selected episode…</string>
+    <string name="episode_picker_named_road">Road %1$d (%2$s) · Episode %3$d</string>
+    <string name="episode_picker_unnamed_road">Road %1$d · Episode %2$d</string>
+</resources>

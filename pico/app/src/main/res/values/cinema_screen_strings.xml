@@ -1,0 +1,8 @@
+<resources>
+    <string name="cinema_use_flat_screen">Use flat screen</string>
+    <string name="cinema_use_curved_screen">Use curved screen</string>
+    <string name="cinema_screen_shape_failed">Could not change the screen shape.</string>
+    <string name="cinema_use_spatial_danmaku">Surround danmaku</string>
+    <string name="cinema_use_screen_danmaku">Move danmaku onto screen</string>
+    <string name="cinema_spatial_danmaku_unavailable">Spatial danmaku is unavailable. Danmaku will appear on screen.</string>
+</resources>

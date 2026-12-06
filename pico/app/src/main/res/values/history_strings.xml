@@ -1,0 +1,17 @@
+<resources>
+    <string name="watch_history">Watch history</string>
+    <string name="history_loading">Loading watch history…</string>
+    <string name="history_opening">Opening the saved episode…</string>
+    <string name="history_load_failed">Could not load watch history.</string>
+    <string name="history_resume_failed">This episode could not be resumed. Select a new source from the catalog.</string>
+    <string name="history_remove">Remove</string>
+    <string name="history_confirm_remove">Remove the watch history for %1$s?</string>
+    <string name="history_removing">Removing watch history…</string>
+    <string name="history_remove_failed">Could not remove this watch history entry.</string>
+    <string name="history_empty">No watch history yet.</string>
+    <string name="history_episode_progress">%1$s · %2$d:%3$02d</string>
+    <string name="history_watched_at">Last watched %1$s</string>
+    <string name="danmaku_empty">No comments are available for this episode.</string>
+    <string name="danmaku_not_configured">DanDanPlay is not configured in this build.</string>
+    <string name="danmaku_load_failed">Could not load comments. Try again.</string>
+</resources>

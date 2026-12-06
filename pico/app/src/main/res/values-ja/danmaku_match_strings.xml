@@ -1,0 +1,13 @@
+<resources>
+    <string name="danmaku_choose_match">DanDanPlay のエピソードを選択</string>
+    <string name="danmaku_watch_context">視聴中：%1$s · %2$s</string>
+    <string name="danmaku_search_another">別の作品を検索</string>
+    <string name="danmaku_search_title">DanDanPlay の作品名</string>
+    <string name="danmaku_match_loading">DanDanPlay で検索中…</string>
+    <string name="danmaku_match_failed">DanDanPlay の候補を読み込めませんでした。</string>
+    <string name="danmaku_anime_empty">作品が見つかりませんでした。</string>
+    <string name="danmaku_episode_empty">エピソードが見つかりませんでした。</string>
+    <string name="danmaku_search_more">検索条件を絞り込んでください。</string>
+    <string name="danmaku_change_match">コメントの配信元を変更</string>
+    <string name="danmaku_close_match">エピソード選択を閉じる</string>
+</resources>

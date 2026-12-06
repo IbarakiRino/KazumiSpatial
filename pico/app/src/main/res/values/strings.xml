@@ -1,0 +1,32 @@
+<resources>
+    <string name="app_name" translatable="false">Kazumi Spatial</string>
+    <string name="poc_fixture_m01">M01 MP4 · H.264 1080p24</string>
+    <string name="poc_fixture_m02">M02 HLS · H.264 1080p30</string>
+    <string name="poc_shared">Shared Space</string>
+    <string name="poc_cinema">Full Space cinema</string>
+    <string name="poc_waiting_surface">Connecting video output…</string>
+    <string name="poc_waiting_play">Video output ready. Select Play to begin.</string>
+    <string name="poc_buffering">Buffering…</string>
+    <string name="poc_ready">Sample loaded</string>
+    <string name="poc_ended">Sample ended</string>
+    <string name="poc_playback_failed">Playback failed. Select Play to retry.</string>
+    <string name="poc_surface_failed">The Spatial SDK did not provide a video surface.</string>
+    <string name="poc_play">Play</string>
+    <string name="poc_pause">Pause</string>
+    <string name="poc_seek">Seek to 5 seconds</string>
+    <string name="poc_use_hls">Use HLS sample</string>
+    <string name="poc_use_mp4">Use MP4 sample</string>
+    <string name="poc_enter_cinema">Enter cinema</string>
+    <string name="poc_leave_cinema">Return to Shared Space</string>
+    <string name="poc_cinema_opening">Opening cinema…</string>
+    <string name="poc_cinema_not_allowed">The system prevented opening the cinema.</string>
+    <string name="poc_cinema_open_failed">The cinema did not open. Try again.</string>
+    <string name="poc_cinema_close_failed">The cinema did not close. Try again.</string>
+    <string name="pico_player_open">Open in PICO Player</string>
+    <string name="pico_player_local_mp4">Choose local MP4</string>
+    <string name="pico_player_mp4_link">Paste a direct MP4 link</string>
+    <string name="pico_player_open_link">Open link</string>
+    <string name="pico_player_invalid_link">Enter a valid HTTP or HTTPS direct MP4 link.</string>
+    <string name="pico_player_picker_unavailable">The system file picker could not be opened.</string>
+    <string name="pico_player_unavailable">Could not open the video in PICO Player.</string>
+</resources>

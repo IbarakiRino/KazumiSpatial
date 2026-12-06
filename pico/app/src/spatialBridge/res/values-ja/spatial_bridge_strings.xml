@@ -1,0 +1,10 @@
+<resources>
+    <string name="spatial_bridge_title">Kazumi コアブリッジ</string>
+    <string name="spatial_bridge_starting">Kazumi コアを起動中…</string>
+    <string name="spatial_bridge_ready">Kazumi コアが起動しました。</string>
+    <string name="spatial_bridge_query">Bangumi の作品 %1$d を検索</string>
+    <string name="spatial_bridge_loading">Bangumi の作品を検索中…</string>
+    <string name="spatial_bridge_start_failed">Kazumi コアを起動できませんでした。この画面を開き直して再試行してください。</string>
+    <string name="spatial_bridge_query_failed">Bangumi で検索できませんでした。もう一度お試しください。</string>
+    <string name="spatial_bridge_result">%1$d · %2$s</string>
+</resources>

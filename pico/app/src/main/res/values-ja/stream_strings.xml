@@ -1,0 +1,7 @@
+<resources>
+    <string name="stream_title">エピソード</string>
+    <string name="stream_ready">映像を再生できます</string>
+    <string name="stream_ended">エピソードの再生が終了しました</string>
+    <string name="stream_rewind">10 秒戻る</string>
+    <string name="stream_forward">10 秒進む</string>
+</resources>

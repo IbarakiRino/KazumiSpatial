@@ -1,0 +1,16 @@
+<resources>
+    <string name="player_danmaku_loading">加载弹幕中…</string>
+    <string name="player_danmaku_hide">关闭弹幕</string>
+    <string name="player_danmaku_show">开启弹幕</string>
+    <string name="danmaku_settings_open">弹幕显示设置</string>
+    <string name="danmaku_settings_close">收起弹幕显示设置</string>
+    <string name="danmaku_settings_reset">重置弹幕显示</string>
+    <string name="danmaku_opacity">不透明度</string>
+    <string name="danmaku_font_size">字号</string>
+    <string name="danmaku_density">密度</string>
+    <string name="danmaku_density_low">低</string>
+    <string name="danmaku_density_medium">中</string>
+    <string name="danmaku_density_high">高</string>
+    <string name="danmaku_coverage">屏幕覆盖高度</string>
+    <string name="danmaku_setting_percent">%1$s · %2$d%%</string>
+</resources>

@@ -1,0 +1,9 @@
+<resources>
+    <string name="player_previous_episode">上一集</string>
+    <string name="player_next_episode">下一集</string>
+    <string name="episode_picker_open">选集</string>
+    <string name="episode_picker_current">当前分集</string>
+    <string name="episode_picker_loading">正在打开所选分集…</string>
+    <string name="episode_picker_named_road">线路 %1$d（%2$s） · 第 %3$d 集</string>
+    <string name="episode_picker_unnamed_road">线路 %1$d · 第 %2$d 集</string>
+</resources>

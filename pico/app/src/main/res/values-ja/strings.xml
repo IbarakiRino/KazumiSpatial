@@ -1,0 +1,33 @@
+<resources>
+    <string name="poc_fixture_m01">M01 MP4 · H.264 1080p24</string>
+    <string name="poc_fixture_m02">M02 HLS · H.264 1080p30</string>
+    <string name="poc_shared">共有空間</string>
+    <string name="poc_cinema">フルスペースシアター</string>
+    <string name="poc_waiting_surface">映像出力に接続中…</string>
+    <string name="poc_waiting_play">映像を再生できます。再生を選択してください。</string>
+    <string name="poc_buffering">バッファリング中…</string>
+    <string name="poc_ready">サンプルを読み込みました</string>
+    <string name="poc_ended">サンプルの再生が終了しました</string>
+    <string name="poc_playback_failed">再生できませんでした。再生を選択すると再試行できます。</string>
+    <string name="poc_surface_failed">Spatial SDK から映像出力サーフェスを取得できませんでした。</string>
+    <string name="poc_play">再生</string>
+    <string name="poc_pause">一時停止</string>
+    <string name="poc_seek">5 秒の位置に移動</string>
+    <string name="poc_use_hls">HLS サンプルに切り替え</string>
+    <string name="poc_use_mp4">MP4 サンプルに切り替え</string>
+    <string name="poc_enter_cinema">シアターに入る</string>
+    <string name="poc_leave_cinema">共有空間に戻る</string>
+    <string name="poc_cinema_opening">シアターを開いています…</string>
+    <string name="poc_cinema_not_allowed">システムによりシアターを開けませんでした。</string>
+    <string name="poc_cinema_open_failed">シアターを開けませんでした。もう一度お試しください。</string>
+    <string name="poc_cinema_close_failed">シアターを閉じられませんでした。もう一度お試しください。</string>
+    <string name="pico_player_open">PICO プレイヤーで開く</string>
+    <string name="pico_player_local_mp4">デバイス上の MP4 を選択</string>
+    <string name="pico_player_mp4_link">MP4 の直接リンクを貼り付け</string>
+    <string name="pico_player_open_link">リンクを開く</string>
+    <string name="pico_player_invalid_link">有効な HTTP または HTTPS の MP4 直接リンクを入力してください。</string>
+    <string name="pico_player_picker_unavailable">システムのファイル選択を開けませんでした。</string>
+    <string name="pico_player_unavailable">PICO プレイヤーで映像を開けませんでした。</string>
+    <string name="app_language">アプリの言語</string>
+    <string name="app_language_system">システム設定に従う</string>
+</resources>

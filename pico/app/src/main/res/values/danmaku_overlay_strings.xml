@@ -1,0 +1,16 @@
+<resources>
+    <string name="player_danmaku_loading">Loading comments…</string>
+    <string name="player_danmaku_hide">Hide comments</string>
+    <string name="player_danmaku_show">Show comments</string>
+    <string name="danmaku_settings_open">Comment display settings</string>
+    <string name="danmaku_settings_close">Close comment display settings</string>
+    <string name="danmaku_settings_reset">Reset comment display</string>
+    <string name="danmaku_opacity">Opacity</string>
+    <string name="danmaku_font_size">Text size</string>
+    <string name="danmaku_density">Density</string>
+    <string name="danmaku_density_low">Low</string>
+    <string name="danmaku_density_medium">Medium</string>
+    <string name="danmaku_density_high">High</string>
+    <string name="danmaku_coverage">Screen height used</string>
+    <string name="danmaku_setting_percent">%1$s · %2$d%%</string>
+</resources>

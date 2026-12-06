@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <application android:networkSecurityConfig="@xml/spatial_bridge_network_security">
+        <activity
+            android:name=".bridge.BridgeProbeActivity"
+            android:exported="true"
+            android:label="@string/spatial_bridge_title"
+            android:launchMode="singleTask"
+            android:taskAffinity="${applicationId}.bridge"
+            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+    </application>
+</manifest>

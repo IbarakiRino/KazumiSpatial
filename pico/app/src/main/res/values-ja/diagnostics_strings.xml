@@ -1,0 +1,30 @@
+<resources>
+    <string name="diagnostics_title">診断とアプリ情報</string>
+    <string name="diagnostics_build">Kazumi Spatial %1$s · ビルド %2$d</string>
+    <string name="diagnostics_device">デバイス %1$s · Android %2$s · API %3$d</string>
+    <string name="diagnostics_unknown">不明</string>
+    <string name="diagnostics_events">最近の再生イベント</string>
+    <string name="diagnostics_events_omitted">過去のイベントを省略 · %1$d 件</string>
+    <string name="diagnostics_no_events">再生イベントは記録されていません。</string>
+    <string name="diagnostics_surface">映像出力 · %1$s</string>
+    <string name="diagnostics_first_frame">最初のフレーム · %1$s · %2$d ms</string>
+    <string name="diagnostics_playback_error">再生エラー · %1$d</string>
+    <string name="diagnostics_rule_error">再生元の解決 · %1$s · %2$s</string>
+    <string name="diagnostics_rule_search">検索</string>
+    <string name="diagnostics_rule_episodes">エピソード一覧</string>
+    <string name="diagnostics_rule_media">メディアのアドレス</string>
+    <string name="diagnostics_rule_timeout">タイムアウト</string>
+    <string name="diagnostics_rule_unavailable">利用不可</string>
+    <string name="diagnostics_shared">共有空間</string>
+    <string name="diagnostics_cinema">フルスペース</string>
+    <string name="diagnostics_detached">未接続</string>
+    <string name="diagnostics_export">診断レポートをエクスポート</string>
+    <string name="diagnostics_clear">診断データを消去</string>
+    <string name="diagnostics_cleared">再生イベントを消去しました。</string>
+    <string name="diagnostics_saving">レポートを保存中…</string>
+    <string name="diagnostics_saved">レポートを保存しました。</string>
+    <string name="diagnostics_save_failed">レポートを保存できませんでした。</string>
+    <string name="diagnostics_picker_unavailable">ファイル選択を利用できません。</string>
+    <string name="diagnostics_about_title">アプリについて</string>
+    <string name="diagnostics_about">Kazumi Spatial は、GNU GPL v3.0 で公開されている Predidit の Kazumi をベースにしています。作品情報は Bangumi から、オプションのコメントは DanDanPlay から取得します。</string>
+</resources>

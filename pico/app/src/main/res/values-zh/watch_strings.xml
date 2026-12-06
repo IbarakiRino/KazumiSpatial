@@ -1,0 +1,37 @@
+<resources>
+    <string name="watch_source_options">播放源选项</string>
+    <string name="watch_source_timeout">请求超时，请重试或选择其他规则。</string>
+    <string name="catalog_episodes">分集</string>
+    <string name="catalog_episodes_loading">正在加载分集…</string>
+    <string name="catalog_episodes_failed">无法加载 Bangumi 分集。</string>
+    <string name="catalog_no_episodes">暂无可用的 Bangumi 分集资料。</string>
+    <string name="catalog_episode_label">%1$s · %2$s</string>
+    <string name="watch_find_sources">查找播放源</string>
+    <string name="watch_back">返回</string>
+    <string name="watch_requested_episode">正在查找 %1$s，请与播放源的分集核对。</string>
+    <string name="watch_loading_rules">正在加载规则…</string>
+    <string name="watch_rules_failed">无法加载规则。</string>
+    <string name="watch_import_rule">导入规则</string>
+    <string name="watch_cancel_import">取消导入</string>
+    <string name="watch_rule_input">粘贴 Kazumi 规则 JSON 或规则链接</string>
+    <string name="watch_confirm_import">导入</string>
+    <string name="watch_import_failed">无法导入规则，请检查 JSON 或规则链接。</string>
+    <string name="watch_no_rules">请导入播放源规则，或在规则管理中启用已有规则。</string>
+    <string name="watch_searching_rule">正在搜索此播放源…</string>
+    <string name="watch_no_matches">此播放源没有匹配的番剧。</string>
+    <string name="watch_loading_episodes">正在加载播放源分集…</string>
+    <string name="watch_episodes_failed">无法加载此播放源的分集。</string>
+    <string name="watch_no_episodes">此播放源没有分集。</string>
+    <string name="watch_resolving">正在打开所选分集…</string>
+    <string name="watch_media_unavailable">无法播放，请尝试其他分集或播放源。</string>
+    <string name="watch_now_playing">%1$s · %2$s</string>
+    <string name="watch_switch_context">当前分集 %1$s · %2$d:%3$02d</string>
+    <string name="watch_force_keep_position">分集名称不同时也保留当前位置</string>
+    <string name="watch_stop_search">停止搜索</string>
+    <string name="watch_rule_search_failed">检索失败</string>
+    <string name="watch_search_timeout_short">搜索超时</string>
+    <string name="watch_search_cancelled">已停止搜索</string>
+    <string name="watch_source_verification_required">站点需要验证</string>
+    <string name="watch_more_matches">显示全部结果</string>
+    <string name="watch_fewer_matches">收起部分结果</string>
+</resources>

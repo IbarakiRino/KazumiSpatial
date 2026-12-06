@@ -1,0 +1,11 @@
+<resources>
+    <string name="screen_width_meters">Screen width · %1$.2f m</string>
+    <string name="screen_distance_meters">Screen distance · %1$.2f m</string>
+    <string name="screen_smaller">Smaller</string>
+    <string name="screen_larger">Larger</string>
+    <string name="screen_nearer">Nearer</string>
+    <string name="screen_farther">Farther</string>
+    <string name="cinema_recenter">Center on my view</string>
+    <string name="cinema_recenter_failed">The headset position is unavailable. Try again in cinema.</string>
+    <string name="cinema_environment">Cinema environment</string>
+</resources>

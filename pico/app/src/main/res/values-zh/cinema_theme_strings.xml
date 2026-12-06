@@ -1,0 +1,8 @@
+<resources>
+    <string name="cinema_theme_current">影院主题 · %1$s</string>
+    <string name="cinema_theme_black">纯黑</string>
+    <string name="cinema_theme_matte">简约幕墙</string>
+    <string name="cinema_theme_midnight">深蓝画廊</string>
+    <string name="cinema_theme_amber">暖色放映厅</string>
+    <string name="cinema_theme_unavailable">无法加载此影院主题。</string>
+</resources>

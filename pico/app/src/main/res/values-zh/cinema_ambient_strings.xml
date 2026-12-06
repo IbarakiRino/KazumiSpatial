@@ -1,0 +1,5 @@
+<resources>
+    <string name="cinema_enable_ambient_light">开启随画面变化的环境光</string>
+    <string name="cinema_disable_ambient_light">关闭随画面变化的环境光</string>
+    <string name="cinema_ambient_light_unavailable">当前画面无法提供环境光，已恢复主题幕墙的固定颜色。</string>
+</resources>

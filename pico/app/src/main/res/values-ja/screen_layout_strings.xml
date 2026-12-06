@@ -1,0 +1,11 @@
+<resources>
+    <string name="screen_layout">スクリーンの配置</string>
+    <string name="screen_shared_scale_percent">サイズ · %1$d%%</string>
+    <string name="screen_fit_window">ウィンドウに合わせる</string>
+    <string name="screen_placement">位置</string>
+    <string name="screen_placement_left">左</string>
+    <string name="screen_placement_center">中央</string>
+    <string name="screen_placement_right">右</string>
+    <string name="screen_reset_layout">スクリーンの配置をリセット</string>
+    <string name="screen_layout_failed">スクリーンの配置を変更できませんでした。</string>
+</resources>

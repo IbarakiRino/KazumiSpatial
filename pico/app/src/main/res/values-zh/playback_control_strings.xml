@@ -1,0 +1,27 @@
+<resources>
+    <string name="player_media_timeout">播放请求超时，可以重试或切换片源。</string>
+    <string name="player_source_unreachable">无法连接此媒体，可以重试或切换片源。</string>
+    <string name="player_format_unsupported">此媒体格式暂不支持，请选择其他片源。</string>
+    <string name="player_seek_position">播放进度</string>
+    <string name="player_position_duration">%1$s / %2$s</string>
+    <string name="player_time_unknown">—:—</string>
+    <string name="player_playback_options">播放设置</string>
+    <string name="player_hide_controls">隐藏面板</string>
+    <string name="player_show_controls">显示面板</string>
+    <string name="player_app_volume">应用音量</string>
+    <string name="player_volume_percent">应用音量 %1$d%%</string>
+    <string name="player_playback_speed">播放速度</string>
+    <string name="player_speed_option">%1$s×</string>
+    <string name="player_audio_tracks">音轨</string>
+    <string name="player_audio_track_number">音轨 %1$d</string>
+    <plurals name="player_audio_channels"><item quantity="other">%1$d 声道</item></plurals>
+    <string name="player_audio_active">正在播放</string>
+    <string name="player_skip_points">片头与片尾</string>
+    <string name="player_skip_intro">跳过片头</string>
+    <string name="player_skip_credits">跳过片尾</string>
+    <string name="player_mark_intro_end">将 %1$s 标记为片头结束</string>
+    <string name="player_mark_credits_start">将 %1$s 标记为片尾开始</string>
+    <string name="player_skip_point_saved">已保存 %1$s</string>
+    <string name="player_clear_skip_points">清除本集标记</string>
+    <string name="player_skip_point_invalid">请选择本集内的时间，片头结束须早于片尾开始。</string>
+</resources>

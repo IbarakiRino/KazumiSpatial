@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_rule_edit">Edit</string>
+    <string name="settings_bulk_rules">Bulk edit</string>
+    <string name="settings_rule_select">Select %1$s</string>
+    <string name="settings_rule_select_all">Select all</string>
+    <string name="settings_rule_clear_selection">Clear selection</string>
+    <string name="settings_rule_enable_selected">Enable selected</string>
+    <string name="settings_rule_disable_selected">Disable selected</string>
+    <string name="settings_rule_bulk_done">Updated selected rules.</string>
+    <string name="rule_editor_title">Edit %1$s</string>
+    <string name="rule_editor_json">Rule JSON</string>
+    <string name="rule_editor_keep_name">Keep the rule name to retain its playback history.</string>
+    <string name="rule_editor_save">Save rule</string>
+    <string name="rule_editor_saved">Rule saved.</string>
+    <string name="rule_editor_load_failed">Could not load the rule definition.</string>
+    <string name="rule_editor_invalid_definition">Enter one valid Kazumi rule JSON object.</string>
+    <string name="rule_editor_invalid_rule">Check the search, chapter, and playback settings in this rule.</string>
+    <string name="rule_editor_rename_error">Restore the original rule name to save this edit.</string>
+    <string name="rule_editor_search_hint">Test search uses the current draft and leaves the saved rule untouched.</string>
+    <string name="rule_editor_query">Search term</string>
+    <string name="rule_editor_invalid_query">Enter a search term of up to 256 characters.</string>
+    <string name="rule_editor_test">Test search</string>
+    <string name="rule_editor_busy_test">A rule search test is already running.</string>
+    <string name="rule_editor_test_success">The rule found usable search results.</string>
+    <string name="rule_editor_no_matches">The rule found no usable search results.</string>
+    <string name="rule_editor_test_timeout">The source search timed out.</string>
+    <string name="rule_editor_test_verification">The site requires verification.</string>
+    <string name="rule_editor_test_failed">Could not complete the rule search test.</string>
+    <string name="rule_editor_test_counts">%1$d usable results · %2$d parsing notices · %3$d ms</string>
+</resources>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="screen_layout">银幕布局</string>
+    <string name="screen_shared_scale_percent">尺寸 · %1$d%%</string>
+    <string name="screen_fit_window">适应窗口</string>
+    <string name="screen_placement">位置</string>
+    <string name="screen_placement_left">靠左</string>
+    <string name="screen_placement_center">居中</string>
+    <string name="screen_placement_right">靠右</string>
+    <string name="screen_reset_layout">重置银幕布局</string>
+    <string name="screen_layout_failed">无法更新银幕布局。</string>
+</resources>

@@ -1,0 +1,5 @@
+<resources>
+    <string name="cinema_enable_ambient_light">映像連動の環境光をオン</string>
+    <string name="cinema_disable_ambient_light">映像連動の環境光をオフ</string>
+    <string name="cinema_ambient_light_unavailable">映像連動の環境光を利用できないため、テーマの固定背景を表示しています。</string>
+</resources>

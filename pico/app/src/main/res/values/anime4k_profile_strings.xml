@@ -1,0 +1,14 @@
+<resources>
+    <string name="settings_anime4k_original">Off</string>
+    <string name="settings_anime4k_lightweight">Efficiency</string>
+    <string name="settings_anime4k_high_quality">Quality</string>
+    <string name="player_anime4k">Super resolution</string>
+    <string name="player_anime4k_preparing">Preparing Anime4K…</string>
+    <string name="player_anime4k_active">Anime4K is active</string>
+    <string name="player_anime4k_stereo">Anime4K resumes when 2D to 3D is off</string>
+    <string name="player_anime4k_unsupported">Anime4K is available for unprotected SDR video</string>
+    <string name="player_anime4k_unnecessary">The source already matches the output resolution</string>
+    <string name="player_anime4k_failed">Anime4K could not start. Playing at the original resolution.</string>
+    <string name="player_anime4k_limited">Anime4K is using a lighter processing path.</string>
+    <string name="player_anime4k_smooth_original">Playing at the original resolution to keep video smooth.</string>
+</resources>

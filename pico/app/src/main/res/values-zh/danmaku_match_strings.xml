@@ -1,0 +1,13 @@
+<resources>
+    <string name="danmaku_choose_match">选择弹弹play分集</string>
+    <string name="danmaku_watch_context">正在观看 %1$s · %2$s</string>
+    <string name="danmaku_search_another">搜索其他番剧</string>
+    <string name="danmaku_search_title">弹弹play番剧名</string>
+    <string name="danmaku_match_loading">正在查询弹弹play…</string>
+    <string name="danmaku_match_failed">无法获取弹弹play的匹配结果。</string>
+    <string name="danmaku_anime_empty">未找到番剧。</string>
+    <string name="danmaku_episode_empty">未找到分集。</string>
+    <string name="danmaku_search_more">请缩小搜索范围以查找更具体的结果。</string>
+    <string name="danmaku_change_match">更改弹幕来源</string>
+    <string name="danmaku_close_match">关闭分集选择</string>
+</resources>

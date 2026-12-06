@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Diagnostics and About</string>
+    <string name="diagnostics_build">Kazumi Spatial %1$s · build %2$d</string>
+    <string name="diagnostics_device">Device %1$s · Android %2$s · API %3$d</string>
+    <string name="diagnostics_unknown">Unknown</string>
+    <string name="diagnostics_events">Recent playback events</string>
+    <string name="diagnostics_events_omitted">Earlier events omitted · %1$d</string>
+    <string name="diagnostics_no_events">No playback events recorded.</string>
+    <string name="diagnostics_surface">Video output · %1$s</string>
+    <string name="diagnostics_first_frame">First frame · %1$s · %2$d ms</string>
+    <string name="diagnostics_playback_error">Playback error · %1$d</string>
+    <string name="diagnostics_rule_error">Source resolution · %1$s · %2$s</string>
+    <string name="diagnostics_rule_search">Search</string>
+    <string name="diagnostics_rule_episodes">Episode list</string>
+    <string name="diagnostics_rule_media">Media address</string>
+    <string name="diagnostics_rule_timeout">Timed out</string>
+    <string name="diagnostics_rule_unavailable">Unavailable</string>
+    <string name="diagnostics_shared">Shared Space</string>
+    <string name="diagnostics_cinema">Full Space</string>
+    <string name="diagnostics_detached">Detached</string>
+    <string name="diagnostics_export">Export diagnostic report</string>
+    <string name="diagnostics_clear">Clear diagnostics</string>
+    <string name="diagnostics_cleared">Playback events cleared.</string>
+    <string name="diagnostics_saving">Saving report…</string>
+    <string name="diagnostics_saved">Report saved.</string>
+    <string name="diagnostics_save_failed">Could not save the report.</string>
+    <string name="diagnostics_picker_unavailable">The file picker is unavailable.</string>
+    <string name="diagnostics_about_title">About</string>
+    <string name="diagnostics_about">Kazumi Spatial builds on Kazumi by Predidit, licensed under GNU GPL v3.0. Bangumi provides catalog metadata. DanDanPlay provides optional comments.</string>
+    <string name="diagnostics_upstream_license_url" translatable="false">https://github.com/Predidit/Kazumi/blob/66caffa212ef152f6420c869bca9aaefc17c3b3c/LICENSE</string>
+</resources>

@@ -1,0 +1,17 @@
+<resources>
+    <string name="watch_history">观看历史</string>
+    <string name="history_loading">正在加载观看历史…</string>
+    <string name="history_opening">正在打开记录中的分集…</string>
+    <string name="history_load_failed">无法加载观看历史。</string>
+    <string name="history_resume_failed">无法续播此分集，请从目录重新选择播放源。</string>
+    <string name="history_remove">移除</string>
+    <string name="history_confirm_remove">移除「%1$s」的观看历史？</string>
+    <string name="history_removing">正在移除观看历史…</string>
+    <string name="history_remove_failed">无法移除此观看历史。</string>
+    <string name="history_empty">暂无观看历史。</string>
+    <string name="history_episode_progress">%1$s · %2$d:%3$02d</string>
+    <string name="history_watched_at">上次观看 %1$s</string>
+    <string name="danmaku_empty">这集暂无弹幕。</string>
+    <string name="danmaku_not_configured">此构建尚未配置弹弹play 服务。</string>
+    <string name="danmaku_load_failed">弹幕加载失败，请重试。</string>
+</resources>

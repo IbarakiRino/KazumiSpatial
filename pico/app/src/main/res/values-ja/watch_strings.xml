@@ -1,0 +1,37 @@
+<resources>
+    <string name="watch_source_options">再生元オプション</string>
+    <string name="watch_source_timeout">リクエストがタイムアウトしました。再試行するか、別のルールを選択してください。</string>
+    <string name="catalog_episodes">エピソード</string>
+    <string name="catalog_episodes_loading">エピソードを読み込み中…</string>
+    <string name="catalog_episodes_failed">Bangumi のエピソードを読み込めませんでした。</string>
+    <string name="catalog_no_episodes">Bangumi にエピソードの詳細がありません。</string>
+    <string name="catalog_episode_label">%1$s · %2$s</string>
+    <string name="watch_find_sources">再生元を探す</string>
+    <string name="watch_back">戻る</string>
+    <string name="watch_requested_episode">%1$s を検索しています。再生元のエピソード一覧で確認してください。</string>
+    <string name="watch_loading_rules">ルールを読み込み中…</string>
+    <string name="watch_rules_failed">ルールを読み込めませんでした。</string>
+    <string name="watch_import_rule">ルールをインポート</string>
+    <string name="watch_cancel_import">インポートをキャンセル</string>
+    <string name="watch_rule_input">Kazumi のルール JSON またはリンクを貼り付け</string>
+    <string name="watch_confirm_import">インポート</string>
+    <string name="watch_import_failed">ルールをインポートできませんでした。JSON またはリンクを確認してください。</string>
+    <string name="watch_no_rules">再生元のルールをインポートするか、ルールの管理画面で有効にしてください。</string>
+    <string name="watch_searching_rule">再生元を検索中…</string>
+    <string name="watch_no_matches">この再生元に該当する作品がありません。</string>
+    <string name="watch_loading_episodes">再生元のエピソードを読み込み中…</string>
+    <string name="watch_episodes_failed">この再生元のエピソードを読み込めませんでした。</string>
+    <string name="watch_no_episodes">この再生元にエピソード一覧がありません。</string>
+    <string name="watch_resolving">選択したエピソードを開いています…</string>
+    <string name="watch_media_unavailable">この再生元では再生できませんでした。別のエピソードまたは再生元を選択してください。</string>
+    <string name="watch_now_playing">%1$s · %2$s</string>
+    <string name="watch_switch_context">現在のエピソード %1$s · %2$d:%3$02d</string>
+    <string name="watch_force_keep_position">エピソードの表記が異なっても再生位置を引き継ぐ</string>
+    <string name="watch_stop_search">検索を停止</string>
+    <string name="watch_rule_search_failed">検索に失敗しました</string>
+    <string name="watch_search_timeout_short">検索がタイムアウトしました</string>
+    <string name="watch_search_cancelled">検索を停止しました</string>
+    <string name="watch_source_verification_required">サイトでの認証が必要です</string>
+    <string name="watch_more_matches">すべての検索結果を表示</string>
+    <string name="watch_fewer_matches">検索結果を折りたたむ</string>
+</resources>

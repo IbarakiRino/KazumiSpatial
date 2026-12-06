@@ -1,0 +1,11 @@
+<resources>
+    <string name="screen_width_meters">银幕宽度 · %1$.2f 米</string>
+    <string name="screen_distance_meters">银幕距离 · %1$.2f 米</string>
+    <string name="screen_smaller">缩小</string>
+    <string name="screen_larger">放大</string>
+    <string name="screen_nearer">拉近</string>
+    <string name="screen_farther">推远</string>
+    <string name="cinema_recenter">对准当前视线</string>
+    <string name="cinema_recenter_failed">当前无法读取头显位置，请在影院内重试。</string>
+    <string name="cinema_environment">影院环境</string>
+</resources>

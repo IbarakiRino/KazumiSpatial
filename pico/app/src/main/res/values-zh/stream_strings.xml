@@ -1,0 +1,7 @@
+<resources>
+    <string name="stream_title">剧集</string>
+    <string name="stream_ready">视频已就绪</string>
+    <string name="stream_ended">本集播放结束</string>
+    <string name="stream_rewind">后退 10 秒</string>
+    <string name="stream_forward">前进 10 秒</string>
+</resources>

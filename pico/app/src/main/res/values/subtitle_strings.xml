@@ -1,0 +1,14 @@
+<resources>
+    <string name="player_change_source">Change source</string>
+    <string name="player_subtitles">Subtitles</string>
+    <string name="subtitle_auto">Auto</string>
+    <string name="subtitle_off">Off</string>
+    <string name="subtitle_track">Track %1$d</string>
+    <string name="subtitle_named_track">Track %1$d · %2$s</string>
+    <string name="subtitle_selected">Selected</string>
+    <string name="subtitle_no_supported_tracks">This video has no supported subtitle tracks.</string>
+    <string name="subtitle_choice_unavailable">That subtitle track is unavailable. Choose another track.</string>
+    <string name="subtitle_bitmap_unsupported">Image subtitles are unsupported.</string>
+    <string name="subtitle_format_unsupported">Unsupported subtitle format.</string>
+    <string name="subtitle_image_cues_hidden">Image captions in this track are hidden.</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="cinema_theme_current">Cinema theme · %1$s</string>
+    <string name="cinema_theme_black">Black</string>
+    <string name="cinema_theme_matte">Matte backdrop</string>
+    <string name="cinema_theme_midnight">Midnight Gallery</string>
+    <string name="cinema_theme_amber">Amber Theater</string>
+    <string name="cinema_theme_unavailable">Could not load this theme.</string>
+</resources>

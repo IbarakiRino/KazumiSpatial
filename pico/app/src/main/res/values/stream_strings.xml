@@ -1,0 +1,7 @@
+<resources>
+    <string name="stream_title">Episode</string>
+    <string name="stream_ready">Video ready</string>
+    <string name="stream_ended">Episode ended</string>
+    <string name="stream_rewind">Back 10 seconds</string>
+    <string name="stream_forward">Forward 10 seconds</string>
+</resources>

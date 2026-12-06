@@ -1,0 +1,9 @@
+<resources>
+    <string name="player_previous_episode">前のエピソード</string>
+    <string name="player_next_episode">次のエピソード</string>
+    <string name="episode_picker_open">エピソードを選択</string>
+    <string name="episode_picker_current">再生中</string>
+    <string name="episode_picker_loading">選択したエピソードを開いています…</string>
+    <string name="episode_picker_named_road">再生ルート %1$d（%2$s） · 第 %3$d 話</string>
+    <string name="episode_picker_unnamed_road">再生ルート %1$d · 第 %2$d 話</string>
+</resources>

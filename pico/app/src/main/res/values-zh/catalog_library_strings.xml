@@ -1,0 +1,32 @@
+<resources>
+    <string name="catalog_discover">发现</string>
+    <string name="catalog_weekly">时间表</string>
+    <string name="catalog_collection">我的追番</string>
+    <string name="catalog_discover_loading">正在加载热门番剧…</string>
+    <string name="catalog_discover_empty">暂无可用的热门番剧。</string>
+    <string name="catalog_discover_failed">无法加载热门番剧。</string>
+    <string name="catalog_load_more">加载更多</string>
+    <string name="catalog_monday">周一</string>
+    <string name="catalog_tuesday">周二</string>
+    <string name="catalog_wednesday">周三</string>
+    <string name="catalog_thursday">周四</string>
+    <string name="catalog_friday">周五</string>
+    <string name="catalog_saturday">周六</string>
+    <string name="catalog_sunday">周日</string>
+    <string name="catalog_schedule_loading">正在加载每周时间表…</string>
+    <string name="catalog_schedule_failed">无法加载每周时间表。</string>
+    <string name="catalog_schedule_empty">这一天暂无番剧条目。</string>
+    <string name="catalog_collection_all">全部</string>
+    <string name="catalog_collection_watching">在看</string>
+    <string name="catalog_collection_planned">想看</string>
+    <string name="catalog_collection_on_hold">搁置</string>
+    <string name="catalog_collection_watched">看过</string>
+    <string name="catalog_collection_dropped">弃番</string>
+    <string name="catalog_collection_none">未收藏</string>
+    <string name="catalog_collection_status">追番 · %1$s</string>
+    <string name="catalog_collection_loading">正在加载追番…</string>
+    <string name="catalog_collection_status_failed">无法读取此番剧的追番状态。</string>
+    <string name="catalog_collection_save_failed">无法保存追番状态。</string>
+    <string name="catalog_collection_failed">无法加载追番列表。</string>
+    <string name="catalog_collection_empty">此列表暂无番剧。</string>
+</resources>

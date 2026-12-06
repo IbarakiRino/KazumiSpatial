@@ -1,0 +1,16 @@
+<resources>
+    <string name="player_danmaku_loading">コメントを読み込み中…</string>
+    <string name="player_danmaku_hide">コメントを非表示</string>
+    <string name="player_danmaku_show">コメントを表示</string>
+    <string name="danmaku_settings_open">コメントの表示設定</string>
+    <string name="danmaku_settings_close">コメントの表示設定を閉じる</string>
+    <string name="danmaku_settings_reset">コメントの表示設定をリセット</string>
+    <string name="danmaku_opacity">不透明度</string>
+    <string name="danmaku_font_size">文字サイズ</string>
+    <string name="danmaku_density">表示密度</string>
+    <string name="danmaku_density_low">少なめ</string>
+    <string name="danmaku_density_medium">標準</string>
+    <string name="danmaku_density_high">多め</string>
+    <string name="danmaku_coverage">画面の表示範囲</string>
+    <string name="danmaku_setting_percent">%1$s · %2$d%%</string>
+</resources>

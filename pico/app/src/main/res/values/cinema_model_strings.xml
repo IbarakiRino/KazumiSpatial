@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cinema_theme_architectural_auditorium">Cinema Auditorium · 3D</string>
+    <string name="cinema_projection_mounted">The picture is fitted to the auditorium screen.</string>
+    <string name="cinema_theme_classical_music_hall">Classical Music Hall · 360°</string>
+    <string name="cinema_theme_marble_hall">Marble Hall · 360°</string>
+    <string name="cinema_theme_home_theater">Home Theater</string>
+    <string name="cinema_theme_grand_cinema">Grand Cinema</string>
+</resources>
