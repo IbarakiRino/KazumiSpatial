@@ -27,6 +27,10 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
 import com.pico.spatial.ui.design.PicoTheme
+import com.pico.spatial.ui.foundation.hover.SpatialHoverEffectGroup
+import com.pico.spatial.ui.foundation.hover.spatialHoverEffect
+import com.pico.spatial.ui.foundation.hover.spatialHoverEffectGroup
+import com.pico.spatial.ui.foundation.hover.tween
 import com.pico.spatial.ui.foundation.layout.offset
 import java.io.ByteArrayOutputStream
 import java.io.IOException
@@ -56,7 +60,7 @@ private val coverPath = Regex(
 private val coverTypes = setOf("image/jpeg", "image/png", "image/webp")
 
 @Composable
-internal fun CatalogCover(coverUrl: String?, modifier: Modifier = Modifier, raised: Boolean = false) {
+internal fun CatalogCover(coverUrl: String?, modifier: Modifier = Modifier) {
     val uri = remember(coverUrl) { catalogCoverUri(coverUrl) }
     var targetEdge by remember { mutableIntStateOf(0) }
     val request = remember(uri, targetEdge) {
@@ -67,6 +71,7 @@ internal fun CatalogCover(coverUrl: String?, modifier: Modifier = Modifier, rais
         if (request != null && bitmap == null) bitmap = CoverCache.load(request)
     }
     val image = remember(bitmap) { bitmap?.asImageBitmap() }
+    val hover = remember { SpatialHoverEffectGroup.obtain() }
     val shape = RoundedCornerShape(6.dp)
     val colors = PicoTheme.colorScheme
 
@@ -81,24 +86,29 @@ internal fun CatalogCover(coverUrl: String?, modifier: Modifier = Modifier, rais
                     else -> 720
                 }
             }
-            .clip(shape)
-            .background(colors.labelPrimary.copy(alpha = 0.16f)),
+            .background(colors.labelPrimary.copy(alpha = 0.16f), shape)
+            .then(if (image != null) Modifier.spatialHoverTrigger(hover) else Modifier),
     ) {
-        // Keep the backing and hit area on the panel, with only the printed face lifted.
-        Box(
-            Modifier.matchParentSize()
-                .padding(end = 2.dp, bottom = 2.dp)
-                .offset(z = if (raised) 8.dp else 3.dp)
-                .clip(shape)
-                .background(colors.fillTertiary)
-                .border(Dp.Hairline, Color.White.copy(alpha = 0.25f), shape),
-        ) {
-            if (image != null) {
+        val face = Modifier.matchParentSize().padding(end = 2.dp, bottom = 2.dp)
+        if (image == null) {
+            Box(face.clip(shape).background(colors.fillTertiary))
+        } else {
+            // PICO toggles between two physical depths in the compositor. Both faces share the decoded bitmap.
+            val responder = hover.behavior(SpatialHoverEffectGroup.Behavior.Responder)
+            for (raised in listOf(false, true)) {
                 Image(
                     bitmap = image,
-                    contentDescription = null, // The adjacent title identifies the subject.
-                    modifier = Modifier.matchParentSize(),
+                    contentDescription = null,
                     contentScale = ContentScale.Crop,
+                    modifier = face.offset(z = if (raised) 12.dp else 2.dp)
+                        .spatialHoverEffectGroup(responder)
+                        .spatialHoverEffect { state ->
+                            animation(tween(durationMillis = 170, delayMillis = if (state.isActive) 55 else 0)) {
+                                alpha(if (state.isActive == raised) 1f else 0f)
+                            }
+                        }
+                        .clip(shape)
+                        .border(Dp.Hairline, Color.White.copy(alpha = 0.25f), shape),
                 )
             }
         }

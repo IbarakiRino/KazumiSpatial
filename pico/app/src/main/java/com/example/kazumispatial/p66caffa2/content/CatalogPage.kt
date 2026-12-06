@@ -453,7 +453,7 @@ private fun CatalogDetail(
                             horizontalArrangement = Arrangement.spacedBy(14.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            CatalogCover(subject.coverUrl, Modifier.size(92.dp, 132.dp), raised = true)
+                            CatalogCover(subject.coverUrl, Modifier.size(92.dp, 132.dp))
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 if (subject.title.isNotBlank() && subject.title != title) {
                                     Text(

@@ -61,6 +61,7 @@ import com.pico.spatial.ui.design.menu.MenuItem
 import com.pico.spatial.ui.design.menu.rememberMenuPositionProvider
 import com.pico.spatial.ui.design.windows.popup.HorizontalPlacement
 import com.pico.spatial.ui.design.windows.popup.VerticalPlacement
+import com.pico.spatial.ui.foundation.hover.SpatialHoverEffectGroup
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.ZoneId
@@ -141,12 +142,13 @@ private fun RailEntry(
     modifier: Modifier,
     selected: Boolean = false,
 ) {
+    val hover = remember { SpatialHoverEffectGroup.obtain() }
     Row(
-        modifier = modifier.heightIn(min = 44.dp).padding(horizontal = 8.dp, vertical = 8.dp),
+        modifier = modifier.spatialHoverTrigger(hover).heightIn(min = 44.dp).padding(horizontal = 8.dp, vertical = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(7.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SpatialActionIcon(icon, size = 17.dp, raised = selected)
+        SpatialActionIcon(icon, size = 17.dp, raised = selected, hoverGroup = hover)
         Text(stringResource(label), style = if (selected) PicoTheme.typography.titleMedium else PicoTheme.typography.bodyMedium)
     }
 }
@@ -376,7 +378,7 @@ private fun DiscoverPosters(
                                 .padding(6.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
-                            CatalogCover(entry.coverUrl, Modifier.fillMaxWidth().aspectRatio(0.70f), raised = selected)
+                            CatalogCover(entry.coverUrl, Modifier.fillMaxWidth().aspectRatio(0.70f))
                             Text(
                                 localizedCatalogTitle(entry),
                                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
@@ -415,7 +417,7 @@ private fun SubjectRows(
                     onClick = { onChoose(entry) },
                 ),
                 leadingContent = {
-                    CatalogCover(entry.coverUrl, Modifier.size(46.dp, 66.dp), raised = selectedId == entry.id)
+                    CatalogCover(entry.coverUrl, Modifier.size(46.dp, 66.dp))
                 },
                 headlineContent = { Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
                 supportingContent = if (subtitle.isBlank()) null else {

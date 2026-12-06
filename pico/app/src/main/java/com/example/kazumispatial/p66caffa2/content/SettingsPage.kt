@@ -74,6 +74,7 @@ import com.pico.spatial.ui.design.menu.MenuItem
 import com.pico.spatial.ui.design.menu.rememberMenuPositionProvider
 import com.pico.spatial.ui.design.windows.popup.HorizontalPlacement
 import com.pico.spatial.ui.design.windows.popup.VerticalPlacement
+import com.pico.spatial.ui.foundation.hover.SpatialHoverEffectGroup
 import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -428,10 +429,11 @@ internal fun settingsPrimaryButtonColors() = ButtonDefaults.buttonColors(PicoThe
 
 @Composable
 private fun SettingsDestination(@StringRes title: Int, icon: ImageVector, onClick: () -> Unit) {
+    val hover = remember { SpatialHoverEffectGroup.obtain() }
     ListItem(
-        modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = onClick),
+        modifier = Modifier.fillMaxWidth().spatialHoverTrigger(hover).clickable(role = Role.Button, onClick = onClick),
         headlineContent = { Text(stringResource(title)) },
-        leadingContent = { SpatialActionIcon(icon, raised = true) },
+        leadingContent = { SpatialActionIcon(icon, raised = true, hoverGroup = hover) },
         trailingContent = { SpatialActionIcon(PicoIcons.Outlined.ArrowRight) },
     )
 }
