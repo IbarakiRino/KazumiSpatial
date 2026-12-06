@@ -9,6 +9,9 @@ import 'package:kazumi/services/video_source/video_source_service.dart';
 /// WebView 实例在服务生命周期内复用，切换集数时调用 unloadPage 释放页面资源，
 /// 仅在 [dispose] 时才真正销毁 WebView。
 class WebViewVideoSourceService implements IVideoSourceService {
+  WebViewVideoSourceService({this.restrictAndroidWebView = false});
+
+  final bool restrictAndroidWebView;
   VideoWebviewController? _webview;
   StreamSubscription? _logSubscription;
 
@@ -61,7 +64,9 @@ class WebViewVideoSourceService implements IVideoSourceService {
     request.throwIfNotCurrent(_activeRequest);
 
     if (_webview == null) {
-      _webview = VideoWebviewControllerFactory.getController();
+      _webview = VideoWebviewControllerFactory.getController(
+        restrictAndroidWebView: restrictAndroidWebView,
+      );
       await _webview!.init();
 
       _logSubscription = _webview!.onLog.listen((log) {

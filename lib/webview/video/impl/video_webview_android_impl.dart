@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:kazumi/services/storage/storage.dart';
+import 'package:kazumi/services/video_source/video_source_format.dart';
 import 'package:kazumi/services/network/proxy_utils.dart';
 import 'package:kazumi/services/logging/logger.dart';
 import 'package:kazumi/webview/video/video_webview_controller.dart';
@@ -11,6 +12,10 @@ import 'package:kazumi/utils/http_headers.dart';
 
 class VideoWebviewAndroidImpl
     extends VideoWebviewController<PlatformInAppWebViewController> {
+  VideoWebviewAndroidImpl({this.restrictWebView = false});
+
+  final bool restrictWebView;
+
   PlatformHeadlessInAppWebView? headlessWebView;
   bool hasInjectedScripts = false;
   bool shouldInjectIframeRedirect = false;
@@ -27,8 +32,12 @@ class VideoWebviewAndroidImpl
           blockNetworkImage: true,
           loadsImagesAutomatically: false,
           upgradeKnownHostsToHTTPS: false,
-          safeBrowsingEnabled: false,
-          mixedContentMode: MixedContentMode.MIXED_CONTENT_COMPATIBILITY_MODE,
+          safeBrowsingEnabled: restrictWebView,
+          mixedContentMode: restrictWebView
+              ? MixedContentMode.MIXED_CONTENT_NEVER_ALLOW
+              : MixedContentMode.MIXED_CONTENT_COMPATIBILITY_MODE,
+          allowFileAccess: restrictWebView ? false : null,
+          allowContentAccess: restrictWebView ? false : null,
           geolocationEnabled: false,
         ),
         onWebViewCreated: (controller) {
@@ -120,7 +129,12 @@ class VideoWebviewAndroidImpl
               isVideoSourceLoaded = true;
               videoLoadingEventController.add(false);
               unloadPage();
-              notifyVideoSourceResolved(message);
+              notifyVideoSourceResolved(
+                message,
+                format: args.length > 1 && args[1] == true
+                    ? VideoSourceFormat.hls
+                    : VideoSourceFormat.auto,
+              );
             }
           });
     }
@@ -179,7 +193,7 @@ class VideoWebviewAndroidImpl
                     resolve(text);
                     if (text.trim().startsWith("#EXTM3U")) {
                         window.flutter_inappwebview.callHandler('LogBridge', 'M3U8 source found: ' + this.url);
-                        window.flutter_inappwebview.callHandler('VideoBridgeDebug', this.url);
+                        window.flutter_inappwebview.callHandler('VideoBridgeDebug', this.url, true);
                     }
                 }).catch(reject);
             });
@@ -192,7 +206,7 @@ class VideoWebviewAndroidImpl
                     let content = this.responseText;
                     if (content.trim().startsWith("#EXTM3U")) {
                         window.flutter_inappwebview.callHandler('LogBridge', 'M3U8 source found: ' + args[1]);
-                        window.flutter_inappwebview.callHandler('VideoBridgeDebug', args[1]);
+                        window.flutter_inappwebview.callHandler('VideoBridgeDebug', this.responseURL, true);
                     };
                 } catch {}
             });
@@ -227,7 +241,7 @@ class VideoWebviewAndroidImpl
           if (src && src.trim() !== '' && !src.startsWith('blob:') && !src.includes('googleads')) {
             _observer.disconnect();
             window.flutter_inappwebview.callHandler('LogBridge', 'VIDEO source found: ' + src);
-            window.flutter_inappwebview.callHandler('VideoBridgeDebug', src);
+            window.flutter_inappwebview.callHandler('VideoBridgeDebug', video.src);
             return true;
           }
           const sources = video.getElementsByTagName('source');
@@ -236,7 +250,7 @@ class VideoWebviewAndroidImpl
             if (src && src.trim() !== '' && !src.startsWith('blob:') && !src.includes('googleads')) {
               _observer.disconnect();
               window.flutter_inappwebview.callHandler('LogBridge', 'VIDEO source found (source tag): ' + src);
-              window.flutter_inappwebview.callHandler('VideoBridgeDebug', src);
+              window.flutter_inappwebview.callHandler('VideoBridgeDebug', source.src);
               return true;
             }
           }

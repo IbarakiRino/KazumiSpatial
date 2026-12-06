@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:ui';
 import 'package:kazumi/services/storage/storage.dart';
+import 'package:kazumi/services/video_source/video_source_format.dart';
 import 'package:kazumi/services/network/proxy_utils.dart';
 import 'package:kazumi/services/logging/logger.dart';
 import 'package:kazumi/webview/video/video_webview_controller.dart';
@@ -12,6 +13,10 @@ import 'package:kazumi/utils/http_headers.dart';
 
 class VideoWebviewImpl
     extends VideoWebviewController<PlatformInAppWebViewController> {
+  VideoWebviewImpl({this.restrictWebView = false});
+
+  final bool restrictWebView;
+
   PlatformHeadlessInAppWebView? headlessWebView;
   bool hasRegisteredHandlers = false;
   bool useLegacyParser = false;
@@ -27,7 +32,11 @@ class VideoWebviewImpl
           userAgent: getRandomUA(),
           mediaPlaybackRequiresUserGesture: true,
           upgradeKnownHostsToHTTPS: false,
-          mixedContentMode: MixedContentMode.MIXED_CONTENT_COMPATIBILITY_MODE,
+          mixedContentMode: restrictWebView
+              ? MixedContentMode.MIXED_CONTENT_NEVER_ALLOW
+              : MixedContentMode.MIXED_CONTENT_COMPATIBILITY_MODE,
+          allowFileAccess: restrictWebView ? false : null,
+          allowContentAccess: restrictWebView ? false : null,
         ),
         onWebViewCreated: (controller) {
           print('[WebView] Created (legacy fallback)');
@@ -46,7 +55,12 @@ class VideoWebviewImpl
             isVideoSourceLoaded = true;
             videoLoadingEventController.add(false);
             unloadPage();
-            notifyVideoSourceResolved(url);
+            notifyVideoSourceResolved(
+              url,
+              format: _isM3U8Url(lower)
+                  ? VideoSourceFormat.hls
+                  : VideoSourceFormat.auto,
+            );
           }
           return null;
         },
@@ -147,7 +161,12 @@ class VideoWebviewImpl
               isVideoSourceLoaded = true;
               videoLoadingEventController.add(false);
               unloadPage();
-              notifyVideoSourceResolved(message);
+              notifyVideoSourceResolved(
+                message,
+                format: args.length > 1 && args[1] == true
+                    ? VideoSourceFormat.hls
+                    : VideoSourceFormat.auto,
+              );
             }
           });
     }
@@ -165,7 +184,7 @@ class VideoWebviewImpl
                     resolve(text);
                     if (text.trim().startsWith("#EXTM3U")) {
                         window.flutter_inappwebview.callHandler('LogBridge', 'M3U8 source found: ' + this.url);
-                        window.flutter_inappwebview.callHandler('VideoBridgeDebug', this.url);
+                        window.flutter_inappwebview.callHandler('VideoBridgeDebug', this.url, true);
                     }
                 }).catch(reject);
             });
@@ -178,7 +197,7 @@ class VideoWebviewImpl
                     let content = this.responseText;
                     if (content.trim().startsWith("#EXTM3U")) {
                         window.flutter_inappwebview.callHandler('LogBridge', 'M3U8 source found: ' + args[1]);
-                        window.flutter_inappwebview.callHandler('VideoBridgeDebug', args[1]);
+                        window.flutter_inappwebview.callHandler('VideoBridgeDebug', this.responseURL, true);
                     };
                 } catch {}
             });
@@ -197,7 +216,7 @@ class VideoWebviewImpl
                   resolve(text);
                   if (text.trim().startsWith("#EXTM3U")) {
                     window.flutter_inappwebview.callHandler('LogBridge', 'M3U8 source found in iframe: ' + this.url);
-                    window.flutter_inappwebview.callHandler('VideoBridgeDebug', this.url);
+                    window.flutter_inappwebview.callHandler('VideoBridgeDebug', this.url, true);
                   }
                 }).catch(reject);
               });
@@ -210,7 +229,7 @@ class VideoWebviewImpl
                   let content = this.responseText;
                   if (content.trim().startsWith("#EXTM3U") && args[1] !== null && args[1] !== undefined) {
                     window.flutter_inappwebview.callHandler('LogBridge', 'M3U8 source found in iframe: ' + args[1]);
-                    window.flutter_inappwebview.callHandler('VideoBridgeDebug', args[1]);
+                    window.flutter_inappwebview.callHandler('VideoBridgeDebug', this.responseURL, true);
                   };
                 } catch {}
               });

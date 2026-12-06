@@ -94,7 +94,9 @@ abstract class VideoWebviewController<T> {
 }
 
 class VideoWebviewControllerFactory {
-  static VideoWebviewController getController() {
+  static VideoWebviewController getController({
+    bool restrictAndroidWebView = false,
+  }) {
     if (Platform.isWindows) {
       return VideoWebviewWindowsImpl();
     }
@@ -106,8 +108,8 @@ class VideoWebviewControllerFactory {
     }
     if (Platform.isAndroid &&
         WebViewFeatureService.isDocumentStartScriptSupported) {
-      return VideoWebviewAndroidImpl();
+      return VideoWebviewAndroidImpl(restrictWebView: restrictAndroidWebView);
     }
-    return VideoWebviewImpl();
+    return VideoWebviewImpl(restrictWebView: restrictAndroidWebView);
   }
 }
