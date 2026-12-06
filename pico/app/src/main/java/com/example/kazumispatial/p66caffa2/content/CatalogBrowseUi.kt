@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -17,6 +18,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -41,6 +43,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.example.kazumispatial.p66caffa2.R
 import com.pico.spatial.ui.design.Button
+import com.pico.spatial.ui.design.ButtonDefaults
 import com.pico.spatial.ui.design.CircularProgressIndicator
 import com.pico.spatial.ui.design.ListItem
 import com.pico.spatial.ui.design.PicoTheme
@@ -53,6 +56,11 @@ import com.pico.spatial.ui.design.icons.outlined.Home
 import com.pico.spatial.ui.design.icons.outlined.Parameter
 import com.pico.spatial.ui.design.icons.outlined.RectangleList
 import com.pico.spatial.ui.design.icons.outlined.Search
+import com.pico.spatial.ui.design.menu.Menu
+import com.pico.spatial.ui.design.menu.MenuItem
+import com.pico.spatial.ui.design.menu.rememberMenuPositionProvider
+import com.pico.spatial.ui.design.windows.popup.HorizontalPlacement
+import com.pico.spatial.ui.design.windows.popup.VerticalPlacement
 import java.time.DayOfWeek
 import java.time.LocalDate
 import java.time.ZoneId
@@ -219,13 +227,31 @@ internal fun CatalogCollectionStatus(
         LibraryResult.Idle, LibraryResult.Loading -> CatalogLoading(stringResource(R.string.catalog_collection_loading))
         LibraryResult.Failed -> CatalogRetry(R.string.catalog_collection_status_failed, onRetry)
         is LibraryResult.Ready -> {
-            Button(enabled = !library.savingStatus, onClick = { choosing = !choosing }) {
-                Text(stringResource(R.string.catalog_collection_status, stringResource(collectionLabel(result.data))))
-            }
-            if (choosing && !library.savingStatus) {
-                SegmentChoices(0L..5L, result.data, ::collectionLabel) { next ->
-                    choosing = false
-                    if (next != result.data) onChange(next)
+            val position = rememberMenuPositionProvider(
+                horizontalPlacement = HorizontalPlacement.alignStart(),
+                verticalPlacement = VerticalPlacement.below(offset = 6.dp),
+            )
+            Box {
+                Button(
+                    enabled = !library.savingStatus,
+                    colors = ButtonDefaults.buttonColors(PicoTheme.colorScheme.fillTertiary, PicoTheme.colorScheme.labelPrimary),
+                    onClick = { choosing = !choosing },
+                ) {
+                    Text(stringResource(R.string.catalog_collection_status, stringResource(collectionLabel(result.data))))
+                }
+                if (choosing && !library.savingStatus) {
+                    Menu(onDismissRequest = { choosing = false }, positionProvider = position) {
+                        for (next in 0L..5L) {
+                            MenuItem(
+                                title = { Text(stringResource(collectionLabel(next))) },
+                                subtitle = if (next == result.data) ({ Text(stringResource(R.string.subtitle_selected)) }) else null,
+                                onClick = {
+                                    choosing = false
+                                    if (next != result.data) onChange(next)
+                                },
+                            )
+                        }
+                    }
                 }
             }
             if (library.statusSaveFailed) Text(stringResource(R.string.catalog_collection_save_failed))
@@ -250,11 +276,11 @@ internal fun CatalogBrowseResults(
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         when (library.section) {
             CatalogSection.Search -> when (search) {
-                CatalogSearch.Idle -> Text(stringResource(R.string.catalog_search_hint))
+                CatalogSearch.Idle -> CatalogStateMessage(R.string.catalog_search_hint)
                 CatalogSearch.Loading -> CatalogLoading(stringResource(R.string.catalog_search_loading))
-                CatalogSearch.Failed -> Text(stringResource(R.string.catalog_search_failed))
+                CatalogSearch.Failed -> CatalogStateMessage(R.string.catalog_search_failed)
                 is CatalogSearch.Results -> if (search.subjects.isEmpty()) {
-                    Text(stringResource(R.string.catalog_no_results))
+                    CatalogStateMessage(R.string.catalog_no_results)
                 } else {
                     SubjectRows(search.subjects, selectedId, onChoose)
                 }
@@ -291,7 +317,7 @@ internal fun CatalogBrowseResults(
                 LibraryResult.Failed -> CatalogRetry(R.string.catalog_schedule_failed, onRetrySchedule)
                 is LibraryResult.Ready -> {
                     val subjects = schedule.data.firstOrNull { it.weekday == library.selectedDay }?.subjects.orEmpty()
-                    if (subjects.isEmpty()) Text(stringResource(R.string.catalog_schedule_empty))
+                    if (subjects.isEmpty()) CatalogStateMessage(R.string.catalog_schedule_empty)
                     else SubjectRows(subjects, selectedId, onChoose)
                 }
             }
@@ -301,7 +327,7 @@ internal fun CatalogBrowseResults(
                 is LibraryResult.Ready -> {
                     val entries = collection.data.filter { library.collectionFilter == null || it.status == library.collectionFilter }
                     if (entries.isEmpty()) {
-                        Text(stringResource(R.string.catalog_collection_empty))
+                        CatalogStateMessage(R.string.catalog_collection_empty)
                     } else {
                         SubjectRows(
                             entries.map(CatalogCollectionEntry::subject),
@@ -437,6 +463,18 @@ private fun ContinueWatchingRows(
         if (opening) Text(stringResource(R.string.history_opening))
         if (failed) Text(stringResource(R.string.history_resume_failed))
     }
+}
+
+@Composable
+private fun CatalogStateMessage(@StringRes message: Int) {
+    Text(
+        stringResource(message),
+        modifier = Modifier.widthIn(max = 460.dp).fillMaxWidth()
+            .background(PicoTheme.colorScheme.fillTertiary, RoundedCornerShape(12.dp))
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        color = PicoTheme.colorScheme.labelSecondary,
+        style = PicoTheme.typography.bodyMedium,
+    )
 }
 
 @Composable

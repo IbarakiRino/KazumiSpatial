@@ -58,6 +58,8 @@ import com.pico.spatial.ui.design.windows.popup.VerticalPlacement
 import java.time.LocalDate
 import kotlinx.coroutines.ensureActive
 
+private val surplusSynopsisLines = Regex("\\r?\\n(?:[ \\t]*\\r?\\n){2,}")
+
 internal class KazumiHomeState {
     val catalog = CatalogPresenter()
     val library = CatalogLibraryPresenter(LocalDate.now().dayOfWeek.value.toLong())
@@ -447,8 +449,11 @@ private fun CatalogDetail(
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
-                        Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                            CatalogCover(subject.coverUrl, Modifier.size(104.dp, 146.dp), raised = true)
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            CatalogCover(subject.coverUrl, Modifier.size(92.dp, 132.dp), raised = true)
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 if (subject.title.isNotBlank() && subject.title != title) {
                                     Text(
@@ -466,6 +471,12 @@ private fun CatalogDetail(
                                             contentColor = Color.White,
                                         ),
                                     ) { Text(stringResource(R.string.watch_find_sources)) }
+                                    CatalogCollectionStatus(
+                                        subject = details.subject,
+                                        library = library,
+                                        onRetry = { retryStatus(details.subject.id) },
+                                        onChange = { onSetStatus(details.subject, it) },
+                                    )
                                 } else if (details is CatalogDetails.Failed) {
                                     Button(onClick = { retry(details.preview) }) {
                                         Text(stringResource(R.string.catalog_retry))
@@ -481,22 +492,15 @@ private fun CatalogDetail(
                 is CatalogDetails.Loading -> item { CatalogLoading(stringResource(R.string.catalog_detail_loading)) }
                 is CatalogDetails.Failed -> item {
                     if (details.preview.summary.isNotBlank()) {
-                        Text(details.preview.summary, style = PicoTheme.typography.bodyLargeMultiline)
+                        Text(details.preview.summary.replace(surplusSynopsisLines, "\n\n"), style = PicoTheme.typography.bodyLargeMultiline)
                     }
                     Text(stringResource(R.string.catalog_detail_failed))
                 }
                 is CatalogDetails.Ready -> {
                     item {
-                        CatalogCollectionStatus(
-                            subject = details.subject,
-                            library = library,
-                            onRetry = { retryStatus(details.subject.id) },
-                            onChange = { onSetStatus(details.subject, it) },
-                        )
-                    }
-                    item {
                         Text(
-                            details.subject.summary.ifBlank { stringResource(R.string.catalog_no_summary) },
+                            details.subject.summary.replace(surplusSynopsisLines, "\n\n")
+                                .ifBlank { stringResource(R.string.catalog_no_summary) },
                             style = PicoTheme.typography.bodyLargeMultiline,
                         )
                     }

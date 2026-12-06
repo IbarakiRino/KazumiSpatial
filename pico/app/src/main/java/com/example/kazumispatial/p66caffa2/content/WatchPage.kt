@@ -302,7 +302,7 @@ private fun LazyListScope.sourceGroups(
         val showAll = rule.id in expanded
         val displayed = if (showAll) group.matches else group.matches.take(SOURCE_MATCH_PREVIEW_COUNT)
         items(displayed, key = { "match-${rule.id}-${it.source}" }) { match ->
-            WatchRow(match.title, rule.name, enabled = canChoose) { onChoose(rule, match) }
+            WatchRow(match.title, enabled = canChoose) { onChoose(rule, match) }
         }
         if (group.matches.size > SOURCE_MATCH_PREVIEW_COUNT) {
             item(key = "expand-${rule.id}") {
