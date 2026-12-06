@@ -448,7 +448,7 @@ private fun CatalogDetail(
                             )
                         }
                         Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                            CatalogCover(subject.coverUrl, Modifier.size(104.dp, 146.dp))
+                            CatalogCover(subject.coverUrl, Modifier.size(104.dp, 146.dp), raised = true)
                             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                                 if (subject.title.isNotBlank() && subject.title != title) {
                                     Text(

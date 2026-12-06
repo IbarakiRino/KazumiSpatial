@@ -6,8 +6,10 @@ import android.os.SystemClock
 import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -18,11 +20,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Dp
 import com.pico.spatial.ui.design.PicoTheme
+import com.pico.spatial.ui.foundation.layout.offset
 import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.io.InputStream
@@ -51,7 +56,7 @@ private val coverPath = Regex(
 private val coverTypes = setOf("image/jpeg", "image/png", "image/webp")
 
 @Composable
-internal fun CatalogCover(coverUrl: String?, modifier: Modifier = Modifier) {
+internal fun CatalogCover(coverUrl: String?, modifier: Modifier = Modifier, raised: Boolean = false) {
     val uri = remember(coverUrl) { catalogCoverUri(coverUrl) }
     var targetEdge by remember { mutableIntStateOf(0) }
     val request = remember(uri, targetEdge) {
@@ -62,6 +67,8 @@ internal fun CatalogCover(coverUrl: String?, modifier: Modifier = Modifier) {
         if (request != null && bitmap == null) bitmap = CoverCache.load(request)
     }
     val image = remember(bitmap) { bitmap?.asImageBitmap() }
+    val shape = RoundedCornerShape(6.dp)
+    val colors = PicoTheme.colorScheme
 
     Box(
         modifier = modifier
@@ -74,16 +81,26 @@ internal fun CatalogCover(coverUrl: String?, modifier: Modifier = Modifier) {
                     else -> 720
                 }
             }
-            .clip(RoundedCornerShape(6.dp))
-            .background(PicoTheme.colorScheme.fillTertiary),
+            .clip(shape)
+            .background(colors.labelPrimary.copy(alpha = 0.16f)),
     ) {
-        if (image != null) {
-            Image(
-                bitmap = image,
-                contentDescription = null, // The adjacent title identifies the subject.
-                modifier = Modifier.matchParentSize(),
-                contentScale = ContentScale.Crop,
-            )
+        // Keep the backing and hit area on the panel, with only the printed face lifted.
+        Box(
+            Modifier.matchParentSize()
+                .padding(end = 2.dp, bottom = 2.dp)
+                .offset(z = if (raised) 8.dp else 3.dp)
+                .clip(shape)
+                .background(colors.fillTertiary)
+                .border(Dp.Hairline, Color.White.copy(alpha = 0.25f), shape),
+        ) {
+            if (image != null) {
+                Image(
+                    bitmap = image,
+                    contentDescription = null, // The adjacent title identifies the subject.
+                    modifier = Modifier.matchParentSize(),
+                    contentScale = ContentScale.Crop,
+                )
+            }
         }
     }
 }

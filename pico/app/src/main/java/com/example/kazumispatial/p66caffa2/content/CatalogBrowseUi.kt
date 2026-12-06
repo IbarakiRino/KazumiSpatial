@@ -350,7 +350,7 @@ private fun DiscoverPosters(
                                 .padding(6.dp),
                             verticalArrangement = Arrangement.spacedBy(6.dp),
                         ) {
-                            CatalogCover(entry.coverUrl, Modifier.fillMaxWidth().aspectRatio(0.70f))
+                            CatalogCover(entry.coverUrl, Modifier.fillMaxWidth().aspectRatio(0.70f), raised = selected)
                             Text(
                                 localizedCatalogTitle(entry),
                                 modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp),
@@ -388,7 +388,9 @@ private fun SubjectRows(
                     role = Role.Button,
                     onClick = { onChoose(entry) },
                 ),
-                leadingContent = { CatalogCover(entry.coverUrl, Modifier.size(46.dp, 66.dp)) },
+                leadingContent = {
+                    CatalogCover(entry.coverUrl, Modifier.size(46.dp, 66.dp), raised = selectedId == entry.id)
+                },
                 headlineContent = { Text(title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
                 supportingContent = if (subtitle.isBlank()) null else {
                     { Text(subtitle, maxLines = 1, overflow = TextOverflow.Ellipsis) }
