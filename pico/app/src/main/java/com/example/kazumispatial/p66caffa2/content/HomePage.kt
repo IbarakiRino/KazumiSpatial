@@ -82,6 +82,7 @@ import com.pico.spatial.ui.design.menu.MenuItem
 import com.pico.spatial.ui.foundation.content.SpatialView
 import com.pico.spatial.ui.foundation.layout.DepthAlignment
 import com.pico.spatial.ui.foundation.layout.alignDepth
+import com.pico.spatial.ui.foundation.layout.offset
 import com.pico.spatial.ui.foundation.layout.requiredDepth
 import com.pico.spatial.ui.foundation.material.backgroundMaterial
 import com.pico.spatial.ui.platform.LengthUnit
@@ -224,10 +225,15 @@ internal fun HomePage(
                     )
                 }
                 if (controlsVisible) {
-                    if (features?.danmakuEnabled == true && screen.ready) {
-                        DanmakuOverlay(session, features.danmaku, Modifier.matchParentSize())
+                    if (screen.ready) {
+                        // The video mesh is lifted off the panel, so its overlays need their own front layer.
+                        Box(Modifier.matchParentSize().offset(z = 8.dp)) {
+                            if (features?.danmakuEnabled == true) {
+                                DanmakuOverlay(session, features.danmaku, Modifier.matchParentSize())
+                            }
+                            SubtitleOverlay(session.subtitleLines, Modifier.matchParentSize())
+                        }
                     }
-                    if (screen.ready) SubtitleOverlay(session.subtitleLines, Modifier.matchParentSize())
                 } else {
                     Box(Modifier.matchParentSize().restorePlaybackControls { controlsVisible = true })
                 }
