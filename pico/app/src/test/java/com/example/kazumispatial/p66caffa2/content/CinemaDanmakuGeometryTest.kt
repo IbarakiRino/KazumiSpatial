@@ -36,20 +36,29 @@ class CinemaDanmakuGeometryTest {
 
     @Test
     fun allSectorsClearFlatAndCurvedScreensFromCentralSeats() {
-        val distance = CINEMA_SCREEN_DISTANCE_METERS
         val sectors = CinemaDanmakuSector.entries
-        for (width in listOf(1.15f, 1.5f, 1.85f)) {
+        val mounted = checkNotNull(CinemaTheme.ArchitecturalAuditorium.projectionSurface)
+        val screens = listOf(
+            1.15f to CINEMA_SCREEN_DISTANCE_METERS,
+            1.5f to CINEMA_SCREEN_DISTANCE_METERS,
+            1.85f to CINEMA_SCREEN_DISTANCE_METERS,
+            CINEMA_MAX_WIDTH_METERS to CINEMA_MIN_DISTANCE_METERS,
+            mounted.width to mounted.videoDistance,
+        )
+        for ((width, distance) in screens) {
             val curve = cinemaCurveGeometry(width, width * 9f / 16f)
             for (centerX in listOf(-0.30f, 0f, 0.30f)) {
-                val arc = CinemaDanmakuArc(width, centerX)
+                val arc = CinemaDanmakuArc(width, centerX, distance)
                 for (eyeX in listOf(-0.35f, 0f, 0.35f)) {
                     for (sector in sectors) {
                         val angle = arc.angle(sector)
                         val panel = arc.position(sector)
                         val rays = listOf(-CINEMA_DANMAKU_PANEL_WIDTH / 2f, CINEMA_DANMAKU_PANEL_WIDTH / 2f)
                             .map { edge ->
+                                val front = distance - panel.z - sin(angle) * edge
+                                assertTrue(front > 0f)
                                 (centerX + panel.x + cos(angle) * edge - eyeX) /
-                                    (distance - panel.z - sin(angle) * edge)
+                                    front
                             }
                         val innerRay = rays.minOf { it * sector.direction }
                         val flatEdge = (centerX + sector.direction * width / 2f - eyeX) / distance
