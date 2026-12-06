@@ -1,0 +1,31 @@
+name: spatial_bridge
+description: Headless Kazumi core bridge for the PICO Android host.
+publish_to: none
+version: 0.1.0
+
+environment:
+  sdk: ^3.14.0
+  flutter: '>=3.50.1'
+
+dependencies:
+  dio: 5.11.0
+  flutter:
+    sdk: flutter
+  hive_ce: ^2.16.0
+  kazumi:
+    path: ..
+  logger: 2.7.0
+  path_provider: ^2.1.5
+  webdav_client: 1.2.2
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  pigeon: 30.0.4
+
+flutter:
+  module:
+    androidX: true
+    androidPackage: com.example.kazumispatial.spatial_bridge
+    iosBundleIdentifier: com.example.kazumispatial.spatialBridge
