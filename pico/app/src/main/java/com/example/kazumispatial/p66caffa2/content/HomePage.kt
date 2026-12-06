@@ -327,7 +327,7 @@ internal fun CinemaPage(
     val canSizeArcPanels = arcPanelWidth.value.isFinite() && arcPanelWidth.value > 0f &&
         arcPanelHeight.value.isFinite() && arcPanelHeight.value > 0f
     val useSpatialDanmaku = spatialDanmakuRequested && spatialDanmakuAvailable == true
-    val useAmbient = controlsVisible && ambientRequested && theme != CinemaTheme.Black && themeHost != null && !closing
+    val useAmbient = ambientRequested && theme != CinemaTheme.Black && themeHost != null && !closing
     val ambient = rememberCinemaAmbientLight(
         enabled = useAmbient,
         canSample = session.hasRenderedOutputFrame && session.clock.ready && session.clock.playing,
@@ -342,9 +342,6 @@ internal fun CinemaPage(
     }
     LaunchedEffect(themeHost, theme, ambientColor) {
         themeHost?.tint(ambientColor)
-    }
-    LaunchedEffect(themeHost, controlsVisible) {
-        themeHost?.showEnvironment(controlsVisible)
     }
     LaunchedEffect(themeHost, requestedTheme, themeRetry) {
         val host = themeHost ?: return@LaunchedEffect

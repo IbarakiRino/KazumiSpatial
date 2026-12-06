@@ -194,7 +194,6 @@ internal class CinemaThemeHost(private val roomAnchor: Entity) {
 
     private val scenes = mutableMapOf<CinemaTheme, Scene>()
     private var selected = CinemaTheme.Black
-    private var environmentVisible = true
 
     suspend fun show(theme: CinemaTheme): Boolean {
         if (selected == theme) return true
@@ -208,14 +207,9 @@ internal class CinemaThemeHost(private val roomAnchor: Entity) {
         } else {
             scenes[selected]?.root?.enabled = false
         }
-        scene?.root?.enabled = environmentVisible
+        scene?.root?.enabled = true
         selected = theme
         return true
-    }
-
-    fun showEnvironment(visible: Boolean) {
-        environmentVisible = visible
-        scenes[selected]?.root?.enabled = visible
     }
 
     fun tint(frame: Color4) {
