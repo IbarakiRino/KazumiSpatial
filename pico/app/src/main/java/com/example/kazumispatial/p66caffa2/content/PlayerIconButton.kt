@@ -1,7 +1,9 @@
 package com.example.kazumispatial.p66caffa2.content
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -11,13 +13,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.pico.spatial.ui.design.Icon
-import com.pico.spatial.ui.design.IconButton
-import com.pico.spatial.ui.design.IconButtonDefaults
+import com.pico.spatial.ui.design.LocalContentColor
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
 import com.pico.spatial.ui.foundation.hover.SpatialHoverEffectGroup
@@ -44,12 +46,16 @@ internal fun SpatialActionIcon(
     size: Dp = 20.dp,
     raised: Boolean = false,
     hoverGroup: SpatialHoverEffectGroup? = null,
+    depth: Dp = if (raised) 7.dp else 3.dp,
+    tint: Color = LocalContentColor.current,
 ) {
-    // Lift the artwork a few dp while the parent owns the hit target.
+    // Playback glyphs share the toolbar surface so translucent colors blend in place.
     Icon(
         imageVector = icon,
         contentDescription = contentDescription,
-        modifier = Modifier.size(size).offset(z = if (raised) 7.dp else 3.dp)
+        tint = tint,
+        modifier = Modifier.size(size)
+            .then(if (depth == 0.dp) Modifier else Modifier.offset(z = depth))
             .then(if (hoverGroup != null) {
                 Modifier.spatialHoverEffectGroup(hoverGroup.behavior(SpatialHoverEffectGroup.Behavior.Responder))
             } else Modifier)
@@ -69,25 +75,23 @@ internal fun PlayerIconButton(
     onClick: () -> Unit,
 ) {
     val colors = PicoTheme.colorScheme
-    val interaction = colors.interaction
+    val tint = when {
+        !enabled -> colors.labelPrimary.copy(alpha = 0.38f)
+        primary || selected -> colors.interaction
+        else -> colors.labelPrimary
+    }
     val hover = remember { SpatialHoverEffectGroup.obtain() }
-    IconButton(
-        modifier = if (enabled) Modifier.spatialHoverTrigger(hover) else Modifier,
-        onClick = onClick,
-        enabled = enabled,
-        size = IconButtonDefaults.iconButtonSize(if (primary) hitSize + 4.dp else hitSize),
-        colors = IconButtonDefaults.iconButtonColors(
-            containerColor = when {
-                primary -> interaction
-                selected -> interaction.copy(alpha = 0.14f)
-                else -> Color.Transparent
-            },
-            contentColor = when {
-                primary -> Color.White
-                selected -> interaction
-                else -> colors.labelPrimary
-            },
-        ),
+    Box(
+        modifier = Modifier.size(if (primary) hitSize + 4.dp else hitSize)
+            .then(if (enabled) Modifier.spatialHoverTrigger(hover) else Modifier)
+            .clickable(
+                interactionSource = null,
+                indication = null,
+                enabled = enabled,
+                role = Role.Button,
+                onClick = onClick,
+            ),
+        contentAlignment = Alignment.Center,
     ) {
         Row(
             horizontalArrangement = Arrangement.spacedBy(1.dp),
@@ -97,10 +101,11 @@ internal fun PlayerIconButton(
                 icon = icon,
                 contentDescription = stringResource(label),
                 size = if (counter == null) 24.dp else 16.dp,
-                raised = enabled && (primary || selected),
                 hoverGroup = hover,
+                depth = 0.dp,
+                tint = tint,
             )
-            if (counter != null) Text(counter, modifier = Modifier.clearAndSetSemantics {}, fontSize = 11.sp)
+            if (counter != null) Text(counter, modifier = Modifier.clearAndSetSemantics {}, color = tint, fontSize = 11.sp)
         }
     }
 }

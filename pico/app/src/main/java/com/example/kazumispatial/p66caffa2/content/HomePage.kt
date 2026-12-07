@@ -14,10 +14,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -63,10 +65,8 @@ import com.pico.spatial.core.ecs.resource.SurfaceRenderTexture
 import com.pico.spatial.core.ecs.resource.VideoMaterial
 import com.pico.spatial.core.ecs.video.VideoDimensionMode
 import com.pico.spatial.core.math.Vector3
-import com.pico.spatial.ui.design.ButtonDefaults
 import com.pico.spatial.ui.design.PicoTheme
 import com.pico.spatial.ui.design.Text
-import com.pico.spatial.ui.design.ToggleButton
 import com.pico.spatial.ui.design.icons.PicoIcons
 import com.pico.spatial.ui.design.icons.outlined.ArrowLeft
 import com.pico.spatial.ui.design.icons.outlined.ArrowLongLeft
@@ -718,14 +718,26 @@ private fun PlaybackToolbar(
                 val stereoAction = stringResource(
                     if (session.stereoEnabled) R.string.cinema_stereo_disable else R.string.cinema_stereo_enable,
                 )
-                ToggleButton(
-                    checked = session.stereoEnabled,
-                    onCheckedChange = session::changeStereoEnabled,
-                    enabled = screen.ready,
-                    modifier = Modifier.semantics { contentDescription = stereoAction },
-                    size = if (inCinema) ButtonDefaults.Regular else ButtonDefaults.Small,
+                val stereoTint = when {
+                    !screen.ready -> PicoTheme.colorScheme.labelPrimary.copy(alpha = 0.38f)
+                    session.stereoEnabled -> PicoTheme.colorScheme.interaction
+                    else -> PicoTheme.colorScheme.labelPrimary
+                }
+                Box(
+                    modifier = Modifier.heightIn(min = hitSize)
+                        .semantics { contentDescription = stereoAction }
+                        .toggleable(
+                            value = session.stereoEnabled,
+                            interactionSource = null,
+                            indication = null,
+                            enabled = screen.ready,
+                            role = Role.Switch,
+                            onValueChange = session::changeStereoEnabled,
+                        )
+                        .padding(horizontal = 10.dp),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Text(stringResource(R.string.stereo_toggle_label), maxLines = 1)
+                    Text(stringResource(R.string.stereo_toggle_label), color = stereoTint, maxLines = 1)
                 }
                 if (hasRoomForGroups) Spacer(Modifier.weight(1f))
                 if (episodeFeatures != null) PlaybackEpisodePicker(episodeFeatures, hitSize)
