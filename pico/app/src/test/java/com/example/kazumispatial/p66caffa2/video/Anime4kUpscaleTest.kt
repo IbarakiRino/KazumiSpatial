@@ -95,16 +95,22 @@ class Anime4kUpscaleTest {
     }
 
     @Test
-    fun realtimeBudgetPreservesBoth720pUpscalersAndBypassesExpensiveNativeRestoration() {
+    fun realtimeBudgetPreservesBoth720pUpscalersAndRestores1080pAtTheSourceResolution() {
         val size = Anime4kSize(1920, 1080)
         val limits = Anime4kSize(8192, 8192)
         for (profile in Anime4kProfile.entries) {
             val stages = fragments(profile)
-            val hd = planAnime4kFrame(stages, Anime4kSize(1280, 720), size, limits, Anime4kRenderTier.Full)
+            val restoration = Anime4kUpscale.lightRestorationPasses(stages, ::upstreamShader)
+            val hd = planAnime4kFrame(stages, restoration, Anime4kSize(1280, 720), size, limits, Anime4kRenderTier.Full)
             assertEquals(Anime4kRenderTier.Compact, hd.tier)
             assertTrue(hd.graph.passes.isNotEmpty())
             assertTrue(hd.graph.passes.all { it.fragment.asset == profile.shaderAssets.last() })
-            val native = planAnime4kFrame(stages, size, size, limits, Anime4kRenderTier.Full)
+            val restored = planAnime4kFrame(stages, restoration, size, size, limits, Anime4kRenderTier.Full)
+            assertEquals(Anime4kRenderTier.Restoration, restored.tier)
+            assertEquals(size, restored.graph.targets[restored.graph.output].size)
+            assertEquals(restoration, restored.graph.passes.map { it.fragment })
+            assertEquals(8_294_400L, restored.graph.pixelPasses)
+            val native = planAnime4kFrame(stages, restoration, size, size, limits, Anime4kRenderTier.Native)
             assertEquals(Anime4kRenderTier.Native, native.tier)
             assertEquals(size, native.graph.targets[native.graph.output].size)
             assertTrue(native.graph.passes.isEmpty())
@@ -129,6 +135,9 @@ class Anime4kUpscaleTest {
         assertEquals(Anime4kRenderTier.Primary, budget.tierLimit)
         repeat(2) { assertFalse(budget.onFrameRendered(Anime4kRenderTier.Compact, 17_000_000, configured = false)) }
         assertTrue(budget.onFrameRendered(Anime4kRenderTier.Compact, 17_000_000, configured = false))
+        assertEquals(Anime4kRenderTier.Restoration, budget.tierLimit)
+        repeat(2) { assertFalse(budget.onFrameRendered(Anime4kRenderTier.Restoration, 17_000_000, configured = false)) }
+        assertTrue(budget.onFrameRendered(Anime4kRenderTier.Restoration, 17_000_000, configured = false))
         assertEquals(Anime4kRenderTier.Native, budget.tierLimit)
     }
 

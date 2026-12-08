@@ -1,5 +1,7 @@
 package com.example.kazumispatial.p66caffa2.video
 
+private const val LIGHT_RESTORATION = "shaders/Anime4K_Restore_CNN_S.glsl"
+
 internal enum class Anime4kProfile(private val efficiency: Boolean) {
     Lightweight(true),
     HighQuality(false);
@@ -58,6 +60,12 @@ internal object Anime4kUpscale {
         profile.shaderAssets.flatMap { asset -> parseAsset(asset, readAsset(asset)) }
             // mpv executes the PREKERNEL clamp after every MAIN hook and before the final scaler.
             .sortedBy { it.prekernel }
+
+    fun lightRestorationPasses(
+        fragments: List<Anime4kFragmentPass>,
+        readAsset: (String) -> String,
+    ): List<Anime4kFragmentPass> = fragments.filter { it.asset == LIGHT_RESTORATION }
+        .ifEmpty { parseAsset(LIGHT_RESTORATION, readAsset(LIGHT_RESTORATION)) }
 
     private fun parseAsset(asset: String, source: String): List<Anime4kFragmentPass> {
         val blocks = source.split(passBoundary)

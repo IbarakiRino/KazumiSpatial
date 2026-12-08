@@ -10,5 +10,6 @@
     <string name="player_anime4k_unnecessary">The source already matches the output resolution</string>
     <string name="player_anime4k_failed">Anime4K could not start. Playing at the original resolution.</string>
     <string name="player_anime4k_limited">Anime4K is using a lighter processing path.</string>
+    <string name="player_anime4k_restored">Anime4K is enhancing detail at the source resolution.</string>
     <string name="player_anime4k_smooth_original">Playing at the original resolution to keep video smooth.</string>
 </resources>

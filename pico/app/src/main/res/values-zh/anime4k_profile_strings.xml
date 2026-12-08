@@ -10,5 +10,6 @@
     <string name="player_anime4k_unnecessary">片源分辨率已达到输出分辨率</string>
     <string name="player_anime4k_failed">Anime4K 启动失败，已恢复原画播放。</string>
     <string name="player_anime4k_limited">已降低 Anime4K 的处理负载。</string>
+    <string name="player_anime4k_restored">Anime4K 正在原分辨率增强细节。</string>
     <string name="player_anime4k_smooth_original">已切回原画，优先保证播放连贯。</string>
 </resources>

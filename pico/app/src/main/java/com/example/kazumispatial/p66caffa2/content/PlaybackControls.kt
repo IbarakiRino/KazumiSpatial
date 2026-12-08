@@ -252,6 +252,7 @@ private fun SuperResolutionOptions(session: PlaybackSession) {
         Anime4kPlaybackState.Preparing -> R.string.player_anime4k_preparing
         Anime4kPlaybackState.Active -> R.string.player_anime4k_active
         Anime4kPlaybackState.Limited -> R.string.player_anime4k_limited
+        Anime4kPlaybackState.Restored -> R.string.player_anime4k_restored
         Anime4kPlaybackState.SmoothOriginal -> R.string.player_anime4k_smooth_original
         Anime4kPlaybackState.PausedForStereo -> R.string.player_anime4k_stereo
         Anime4kPlaybackState.Unsupported -> R.string.player_anime4k_unsupported

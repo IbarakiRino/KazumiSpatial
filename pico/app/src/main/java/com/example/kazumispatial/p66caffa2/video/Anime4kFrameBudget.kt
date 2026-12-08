@@ -1,7 +1,7 @@
 package com.example.kazumispatial.p66caffa2.video
 
 internal enum class Anime4kRenderTier {
-    Full, Primary, Compact, Native;
+    Full, Primary, Compact, Restoration, Native;
 
     fun lighter(): Anime4kRenderTier = entries.getOrElse(ordinal + 1) { Native }
 }
@@ -10,6 +10,7 @@ internal data class Anime4kPlan(val tier: Anime4kRenderTier, val graph: Anime4kR
 
 internal fun planAnime4kFrame(
     fragments: List<Anime4kFragmentPass>,
+    restoration: List<Anime4kFragmentPass>,
     input: Anime4kSize,
     destination: Anime4kSize,
     limits: Anime4kSize,
@@ -22,6 +23,10 @@ internal fun planAnime4kFrame(
         val stages = when (tier) {
             Anime4kRenderTier.Full, Anime4kRenderTier.Primary -> fragments
             Anime4kRenderTier.Compact -> fragments.filter { it.asset == compactAsset }
+            Anime4kRenderTier.Restoration -> {
+                if (destination.width < input.width || destination.height < input.height) continue
+                restoration
+            }
             Anime4kRenderTier.Native -> emptyList()
         }
         val graph = Anime4kRenderGraph(stages, input, destination, limits, tier != Anime4kRenderTier.Primary)

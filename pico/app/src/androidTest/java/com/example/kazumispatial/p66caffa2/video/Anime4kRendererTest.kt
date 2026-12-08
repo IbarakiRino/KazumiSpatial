@@ -36,18 +36,28 @@ class Anime4kRendererTest {
             sourceSize = Anime4kSize(1920, 960), expectedTier = Anime4kRenderTier.Native,
         )
 
+    @Test
+    fun restores1080pInSharedSpaceAndCinemaWithoutResizing() =
+        assertFrameAcrossOutputHandoff(
+            Anime4kProfile.HighQuality, letterbox = false,
+            sourceSize = Anime4kSize(1920, 1080),
+            outputSize = Anime4kSize(1920, 1080),
+            expectedTier = Anime4kRenderTier.Restoration,
+        )
+
     private fun assertFrameAcrossOutputHandoff(
         profile: Anime4kProfile,
         letterbox: Boolean,
         sourceSize: Anime4kSize = Anime4kSize(32, 16),
+        outputSize: Anime4kSize = Anime4kSize(80, 80),
         expectedTier: Anime4kRenderTier = Anime4kRenderTier.Full,
     ) {
         val instrumentation = InstrumentationRegistry.getInstrumentation()
         val assets = instrumentation.targetContext.assets
         val callbackThread = HandlerThread("Anime4KReadback").apply { start() }
         val handler = Handler(callbackThread.looper)
-        val shared = ImageReader.newInstance(80, 80, PixelFormat.RGBA_8888, 2)
-        val cinema = ImageReader.newInstance(80, 80, PixelFormat.RGBA_8888, 2)
+        val shared = ImageReader.newInstance(outputSize.width, outputSize.height, PixelFormat.RGBA_8888, 2)
+        val cinema = ImageReader.newInstance(outputSize.width, outputSize.height, PixelFormat.RGBA_8888, 2)
         val sharedSurface = shared.surface
         val cinemaSurface = cinema.surface
         val sharedFrameReady = CountDownLatch(1)
@@ -141,21 +151,22 @@ class Anime4kRendererTest {
 
     private fun assertColorAndAspect(image: Image, letterbox: Boolean) {
         val plane = image.planes.single()
+        val centerX = image.width / 2
         fun channel(x: Int, y: Int, offset: Int): Int =
             plane.buffer.get(plane.rowStride * y + plane.pixelStride * x + offset).toInt() and 0xff
 
-        assertTrue(channel(40, 24, 0) > 200)
-        assertTrue(channel(40, 24, 2) < 40)
-        assertTrue(channel(40, 56, 0) < 40)
-        assertTrue(channel(40, 56, 2) > 200)
+        assertTrue(channel(centerX, image.height * 3 / 10, 0) > 200)
+        assertTrue(channel(centerX, image.height * 3 / 10, 2) < 40)
+        assertTrue(channel(centerX, image.height * 7 / 10, 0) < 40)
+        assertTrue(channel(centerX, image.height * 7 / 10, 2) > 200)
         if (letterbox) {
             for (component in 0..2) {
-                assertTrue(channel(40, 4, component) < 10)
-                assertTrue(channel(40, 76, component) < 10)
+                assertTrue(channel(centerX, 4, component) < 10)
+                assertTrue(channel(centerX, image.height - 4, component) < 10)
             }
         } else {
-            assertTrue(channel(40, 4, 0) > 200)
-            assertTrue(channel(40, 76, 2) > 200)
+            assertTrue(channel(centerX, 4, 0) > 200)
+            assertTrue(channel(centerX, image.height - 4, 2) > 200)
         }
     }
 }

@@ -35,7 +35,7 @@ internal fun saveAnime4kProfile(context: Context, profile: Anime4kProfile?) {
 
 internal enum class StereoPlaybackState { Off, WarmingUp, Active, Unsupported, Failed }
 internal enum class Anime4kPlaybackState {
-    Off, Preparing, Active, Limited, SmoothOriginal, PausedForStereo, Unsupported, Unnecessary, Failed,
+    Off, Preparing, Active, Limited, Restored, SmoothOriginal, PausedForStereo, Unsupported, Unnecessary, Failed,
 }
 
 /** One decoder feeds either a direct surface or the currently selected GPU effect. */
@@ -226,6 +226,7 @@ internal class Anime4kPlaybackOutput(
             upscaleHasFrame -> when (upscaleRenderTier) {
                 Anime4kRenderTier.Full -> Anime4kPlaybackState.Active
                 Anime4kRenderTier.Primary, Anime4kRenderTier.Compact -> Anime4kPlaybackState.Limited
+                Anime4kRenderTier.Restoration -> Anime4kPlaybackState.Restored
                 Anime4kRenderTier.Native -> Anime4kPlaybackState.SmoothOriginal
             }
             else -> Anime4kPlaybackState.Preparing

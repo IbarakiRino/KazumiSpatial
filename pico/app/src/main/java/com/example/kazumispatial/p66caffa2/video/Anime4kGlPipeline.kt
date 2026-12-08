@@ -24,6 +24,7 @@ internal class Anime4kGlPipeline {
     private var presentProgram = 0
     private val effectPrograms = mutableMapOf<Anime4kFragmentPass, Int>()
     private lateinit var fragments: List<Anime4kFragmentPass>
+    private lateinit var restoration: List<Anime4kFragmentPass>
     private lateinit var profile: Anime4kProfile
     private var vertexShader = 0
     private var framePlan: Anime4kPlan? = null
@@ -36,6 +37,7 @@ internal class Anime4kGlPipeline {
     fun initialize(readAsset: (String) -> String, profile: Anime4kProfile) {
         this.profile = profile
         fragments = Anime4kUpscale.fragmentPasses(profile, readAsset)
+        restoration = Anime4kUpscale.lightRestorationPasses(fragments, readAsset)
         GL.glGetIntegerv(GL.GL_MAX_TEXTURE_IMAGE_UNITS, textureLimits, 0)
         check(textureLimits[0] >= fragments.maxOf { it.inputTextures.size })
         vertexShader = compile(GL.GL_VERTEX_SHADER, Anime4kUpscale.vertexShader)
@@ -142,7 +144,7 @@ internal class Anime4kGlPipeline {
         val size = Triple(input, planned, tierLimit)
         if (size == workingSize) return checkNotNull(framePlan).graph
         releaseTargets()
-        val nextPlan = planAnime4kFrame(fragments, input, planned, limits, tierLimit)
+        val nextPlan = planAnime4kFrame(fragments, restoration, input, planned, limits, tierLimit)
         val renderGraph = nextPlan.graph
         try {
             if (nextPlan.tier != Anime4kRenderTier.Native) {

@@ -10,5 +10,6 @@
     <string name="player_anime4k_unnecessary">映像が出力解像度に達しています</string>
     <string name="player_anime4k_failed">Anime4K を開始できなかったため、元の解像度で再生しています。</string>
     <string name="player_anime4k_limited">Anime4K の処理負荷を抑えています。</string>
+    <string name="player_anime4k_restored">Anime4K が元の解像度で細部を補正しています。</string>
     <string name="player_anime4k_smooth_original">再生の滑らかさを優先し、元の解像度で表示しています。</string>
 </resources>
