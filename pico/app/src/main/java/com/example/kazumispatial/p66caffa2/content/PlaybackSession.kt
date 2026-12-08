@@ -31,6 +31,8 @@ import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.analytics.AnalyticsListener
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.exoplayer.source.LoadEventInfo
+import androidx.media3.exoplayer.source.MediaLoadData
 import com.example.kazumispatial.p66caffa2.R
 import com.example.kazumispatial.p66caffa2.video.Anime4kPlaybackOutput
 import com.example.kazumispatial.p66caffa2.video.Anime4kPlaybackState
@@ -38,6 +40,7 @@ import com.example.kazumispatial.p66caffa2.video.Anime4kProfile
 import com.example.kazumispatial.p66caffa2.video.StereoPlaybackState
 import com.example.kazumispatial.p66caffa2.video.anime4kProfile
 import com.example.kazumispatial.p66caffa2.video.isAnime4kAvailable
+import java.io.IOException
 
 internal const val PLAYBACK_TAG = "KazumiSpatialPoC"
 private const val CLOCK_SAMPLE_MS = 150L
@@ -195,6 +198,48 @@ internal class PlaybackSession {
                 eventTime.mediaPeriodId == null || eventTime.mediaPeriodId != eventTime.currentMediaPeriodId
             ) return
             qaProbe?.firstFrame(space, mediaGeneration, renderTimeMs, current.currentPosition)
+        }
+
+        override fun onVideoDecoderInitialized(
+            eventTime: AnalyticsListener.EventTime,
+            decoderName: String,
+            initializedTimestampMs: Long,
+            initializationDurationMs: Long,
+        ) {
+            videoCadence(eventTime, "decoder=${sanitizeDiagnosticLabel(decoderName)} initMs=$initializationDurationMs")
+        }
+
+        override fun onDroppedVideoFrames(eventTime: AnalyticsListener.EventTime, droppedFrames: Int, elapsedMs: Long) {
+            videoCadence(eventTime, "decoderDropped=$droppedFrames elapsedMs=$elapsedMs")
+        }
+
+        override fun onVideoCodecError(eventTime: AnalyticsListener.EventTime, videoCodecError: Exception) {
+            videoCadence(eventTime, "decoderError=${videoCodecError.javaClass.simpleName}")
+        }
+
+        override fun onLoadError(
+            eventTime: AnalyticsListener.EventTime,
+            loadEventInfo: LoadEventInfo,
+            mediaLoadData: MediaLoadData,
+            error: IOException,
+            wasCanceled: Boolean,
+        ) {
+            videoCadence(eventTime, "loadError=${error.javaClass.simpleName} canceled=$wasCanceled")
+        }
+
+        override fun onPlaybackStateChanged(eventTime: AnalyticsListener.EventTime, state: Int) {
+            when (state) {
+                Player.STATE_BUFFERING -> videoCadence(eventTime, "buffering")
+                Player.STATE_READY -> videoCadence(eventTime, "ready")
+            }
+        }
+
+        private fun videoCadence(eventTime: AnalyticsListener.EventTime, event: String) {
+            Log.i(
+                "KazumiVideoCadence",
+                "$event positionMs=${eventTime.currentPlaybackPositionMs} " +
+                    "space=$presentation anime4k=$anime4kState stereo=$stereoState",
+            )
         }
     }
 
