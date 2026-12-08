@@ -268,7 +268,7 @@ internal class PlaybackSession {
                 reason == Player.DISCONTINUITY_REASON_SEEK_ADJUSTMENT
             ) {
                 qaProbe?.cancelSwitch()
-                videoOutput?.resetStereoTimeline()
+                videoOutput?.resetTimeline()
                 danmakuStartMs = newPosition.positionMs.coerceAtLeast(0L)
                 subtitleLines = emptyList()
             }

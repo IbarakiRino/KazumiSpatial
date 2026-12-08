@@ -56,6 +56,7 @@ internal class Anime4kPlaybackOutput(
         val effect: Effect,
         val setSize: (VideoSize) -> Unit,
         val setOutput: (Surface?) -> Unit,
+        val resetTimeline: () -> Unit,
         val afterOutputChange: (() -> Unit) -> Unit,
         val close: (() -> Unit) -> Unit,
     )
@@ -123,8 +124,8 @@ internal class Anime4kPlaybackOutput(
         bindBestOutput()
     }
 
-    fun resetStereoTimeline() {
-        stereoRenderer?.resetTimeline()
+    fun resetTimeline() {
+        renderer?.resetTimeline?.invoke()
     }
 
     fun recordFrameMetadata(presentationTimeUs: Long, releaseTimeNs: Long) {
@@ -138,7 +139,7 @@ internal class Anime4kPlaybackOutput(
         stereoHasDepth = false
         failedProfile = null
         upscaleHasFrame = false
-        resetStereoTimeline()
+        resetTimeline()
         bindBestOutput()
     }
 
@@ -294,7 +295,7 @@ internal class Anime4kPlaybackOutput(
                 )
                 Renderer(
                     effect, { upscale.setSourceSize(it.width, it.height, it.pixelWidthHeightRatio) },
-                    upscale::setOutput, upscale::afterPendingOutputChange, upscale::close,
+                    upscale::setOutput, upscale::resetTiming, upscale::afterPendingOutputChange, upscale::close,
                 )
             }
             Effect.Stereo -> {
@@ -304,7 +305,7 @@ internal class Anime4kPlaybackOutput(
                 stereoRenderer = stereo
                 Renderer(
                     effect, { stereo.setSourceSize(it.width, it.height, it.pixelWidthHeightRatio) },
-                    stereo::setOutput, stereo::afterPendingOutputChange, stereo::close,
+                    stereo::setOutput, stereo::resetTimeline, stereo::afterPendingOutputChange, stereo::close,
                 )
             }
         }

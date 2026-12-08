@@ -118,17 +118,19 @@ class Anime4kUpscaleTest {
     }
 
     @Test
-    fun sustainedOverrunsDowngradeWithoutReactingToPlanSetupOrPulsingBack() {
+    fun intermittentOverrunsDowngradeWithoutReactingToPlanSetupOrPulsingBack() {
         val budget = Anime4kFrameBudget()
         val tier = Anime4kRenderTier.Full
         budget.onFrameTimestamp(100_000_000)
         budget.onFrameTimestamp(116_666_667)
-        budget.onFrameTimestamp(150_000_000)
+        budget.onFrameTimestamp(124_666_667)
+        budget.onFrameTimestamp(141_333_334)
         assertEquals(16_666_667L, budget.frameIntervalNs)
         assertFalse(budget.onFrameRendered(tier, 450_000_000, configured = true))
         assertFalse(budget.onFrameRendered(tier, 17_000_000, configured = false))
         assertFalse(budget.onFrameRendered(tier, 5_000_000, configured = false))
-        repeat(2) { assertFalse(budget.onFrameRendered(tier, 17_000_000, configured = false)) }
+        assertFalse(budget.onFrameRendered(tier, 17_000_000, configured = false))
+        assertFalse(budget.onFrameRendered(tier, 5_000_000, configured = false))
         assertTrue(budget.onFrameRendered(tier, 17_000_000, configured = false))
         assertEquals(Anime4kRenderTier.Primary, budget.tierLimit)
         repeat(30) { assertFalse(budget.onFrameRendered(budget.tierLimit, 5_000_000, configured = false)) }
@@ -138,6 +140,22 @@ class Anime4kUpscaleTest {
         assertEquals(Anime4kRenderTier.Restoration, budget.tierLimit)
         repeat(2) { assertFalse(budget.onFrameRendered(Anime4kRenderTier.Restoration, 17_000_000, configured = false)) }
         assertTrue(budget.onFrameRendered(Anime4kRenderTier.Restoration, 17_000_000, configured = false))
+        assertEquals(Anime4kRenderTier.Native, budget.tierLimit)
+    }
+
+    @Test
+    fun handlesBacklogWithoutTreatingSeparatedSpikesOrSeeksAsPersistentPressure() {
+        val budget = Anime4kFrameBudget()
+        val tier = Anime4kRenderTier.Restoration
+        fun render(backlogged: Boolean = false) =
+            budget.onFrameRendered(tier, 5_000_000, configured = false, inputBacklogged = backlogged)
+
+        assertFalse(render(backlogged = true))
+        repeat(8) { assertFalse(render()) }
+        repeat(2) { assertFalse(render(backlogged = true)) }
+        budget.resetTiming()
+        repeat(2) { assertFalse(render(backlogged = true)) }
+        assertTrue(render(backlogged = true))
         assertEquals(Anime4kRenderTier.Native, budget.tierLimit)
     }
 

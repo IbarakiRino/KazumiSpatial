@@ -45,13 +45,16 @@ internal class Anime4kRenderer @MainThread constructor(
     private var boundRevision = 0
     private var outputHasFrame = false
     private var failed = false
-    private var framePending = false
+    private var frameQueuedAtNs: Long? = null
+    private var inputBacklogged = false
     private var frameBudget = Anime4kFrameBudget()
     private var presentedTier: Anime4kRenderTier? = null
 
     private val consumeFrame = Runnable {
-        framePending = false
-        val startedAt = System.nanoTime()
+        val queuedAt = frameQueuedAtNs
+        val backlogged = inputBacklogged
+        frameQueuedAtNs = null
+        inputBacklogged = false
         perform(Anime4kFailure.Input) {
             val texture = inputTexture ?: return@perform
             texture.updateTexImage()
@@ -60,7 +63,7 @@ internal class Anime4kRenderer @MainThread constructor(
             hasInputFrame = true
             needsProcessing = true
         }
-        renderOutput(startedAt)
+        renderOutput(queuedAt, backlogged)
     }
 
     init {
@@ -71,9 +74,11 @@ internal class Anime4kRenderer @MainThread constructor(
                 gl.initialize(readShaderAsset, profile)
                 val texture = SurfaceTexture(gl.externalTexture).also { inputTexture = it }
                 texture.setOnFrameAvailableListener({
-                    if (!framePending) {
-                        framePending = true
+                    if (frameQueuedAtNs == null) {
+                        frameQueuedAtNs = System.nanoTime()
                         worker.post(consumeFrame)
+                    } else {
+                        inputBacklogged = true
                     }
                 }, worker)
                 val surface = Surface(texture).also { inputSurface = it }
@@ -125,6 +130,11 @@ internal class Anime4kRenderer @MainThread constructor(
         }
     }
 
+    @MainThread
+    fun resetTiming() {
+        worker.post { frameBudget.resetTiming() }
+    }
+
     /** Run on main after previously queued output changes have disconnected their old EGL windows. */
     @MainThread
     fun afterPendingOutputChange(callback: () -> Unit) {
@@ -169,7 +179,7 @@ internal class Anime4kRenderer @MainThread constructor(
         }
     }
 
-    private fun renderOutput(frameStartedAt: Long? = null) {
+    private fun renderOutput(frameQueuedAt: Long? = null, backlogged: Boolean = false) {
         if (!hasInputFrame) return
         val source = sourceSize ?: return
         val destination = outputSurface ?: return
@@ -203,11 +213,12 @@ internal class Anime4kRenderer @MainThread constructor(
                     }
                 }
             }
-            if (frameStartedAt != null) {
-                val elapsedNs = System.nanoTime() - frameStartedAt
-                if (frameBudget.onFrameRendered(tier, elapsedNs, configured)) {
+            if (frameQueuedAt != null) {
+                val elapsedNs = System.nanoTime() - frameQueuedAt
+                if (frameBudget.onFrameRendered(tier, elapsedNs, configured, backlogged)) {
                     Log.i("KazumiAnime4K", "profile=$profile paced downgrade $tier -> ${frameBudget.tierLimit} " +
-                        "frameWorkMs=${elapsedNs / 1_000_000} frameIntervalMs=${frameBudget.frameIntervalNs / 1_000_000}")
+                        "queueToSwapMs=${elapsedNs / 1_000_000} frameIntervalMs=${frameBudget.frameIntervalNs / 1_000_000} " +
+                        "coalescedInput=$backlogged")
                 }
             }
         }

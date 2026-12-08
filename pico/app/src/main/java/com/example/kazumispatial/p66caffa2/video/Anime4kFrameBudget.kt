@@ -40,6 +40,9 @@ internal fun planAnime4kFrame(
 }
 
 private const val MAX_TARGET_BYTES = 320L * 1024 * 1024
+private const val INTERVAL_WINDOW = 7
+private const val RENDER_WINDOW = 8
+private const val OVER_BUDGET_LIMIT = 3
 
 /** A clip only moves to a cheaper tier, so its image does not pulse between modes. */
 internal class Anime4kFrameBudget {
@@ -49,28 +52,41 @@ internal class Anime4kFrameBudget {
         private set
 
     private var previousFrameNs = 0L
-    private var learnedInterval = false
-    private var overBudgetFrames = 0
+    private val recentIntervals = ArrayDeque<Long>(INTERVAL_WINDOW)
+    private val recentOverruns = ArrayDeque<Boolean>(RENDER_WINDOW)
 
     fun onFrameTimestamp(timestampNs: Long) {
         val delta = timestampNs - previousFrameNs
         if (previousFrameNs > 0 && delta in 8_000_000L..70_000_000L) {
-            // Dropped frames look like a longer interval. Do not raise the budget for them.
-            frameIntervalNs = if (learnedInterval) minOf(frameIntervalNs, delta) else delta
-            learnedInterval = true
+            if (recentIntervals.size == INTERVAL_WINDOW) recentIntervals.removeFirst()
+            recentIntervals.addLast(delta)
+            // Catch-up and skipped frames can produce outliers in either direction.
+            if (recentIntervals.size >= 3) frameIntervalNs = recentIntervals.sorted()[recentIntervals.size / 2]
         }
         previousFrameNs = timestampNs
     }
 
-    fun onFrameRendered(tier: Anime4kRenderTier, elapsedNs: Long, configured: Boolean): Boolean {
+    fun onFrameRendered(
+        tier: Anime4kRenderTier,
+        elapsedNs: Long,
+        configured: Boolean,
+        inputBacklogged: Boolean = false,
+    ): Boolean {
         if (configured || tier == Anime4kRenderTier.Native) {
-            overBudgetFrames = 0
+            recentOverruns.clear()
             return false
         }
-        overBudgetFrames = if (elapsedNs > frameIntervalNs * 9 / 10) overBudgetFrames + 1 else 0
-        if (overBudgetFrames < 3) return false
+        if (recentOverruns.size == RENDER_WINDOW) recentOverruns.removeFirst()
+        recentOverruns.addLast(inputBacklogged || elapsedNs > frameIntervalNs * 9 / 10)
+        if (recentOverruns.count { it } < OVER_BUDGET_LIMIT) return false
         tierLimit = tier.lighter()
-        overBudgetFrames = 0
+        recentOverruns.clear()
         return true
+    }
+
+    fun resetTiming() {
+        previousFrameNs = 0L
+        recentIntervals.clear()
+        recentOverruns.clear()
     }
 }
