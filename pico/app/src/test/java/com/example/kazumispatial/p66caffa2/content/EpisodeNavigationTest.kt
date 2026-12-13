@@ -76,6 +76,28 @@ class EpisodeNavigationTest {
     }
 
     @Test
+    fun manualEpisodeChangeForIndependentSourceDoesNotReadBangumiHistory() = runBlocking {
+        val independent = selection.copy(subject = null, title = "Source-only series")
+        val media = WatchMedia(next.url, false, null, null)
+        val episodes = listOf(current, next)
+        var bookmarkReads = 0
+        val source = object : CatalogDataSourceStub() {
+            override suspend fun ruleEpisodes(ruleId: String, source: String) = episodes
+            override suspend fun resolveRuleEpisode(ruleId: String, episodeUrl: String) = media
+            override suspend fun savedPosition(selection: WatchSelection): Long {
+                bookmarkReads++
+                return 15_000L
+            }
+        }
+
+        assertEquals(
+            WatchPlayback(media, independent.copy(episode = next), 0L, episodes),
+            resolvePickedPlayback(independent, next, source),
+        )
+        assertEquals(0, bookmarkReads)
+    }
+
+    @Test
     fun explicitPickKeepsTheChosenRoadAcrossReorderingAndRefreshedLinks() = runBlocking {
         val picked = current.copy(
             road = "Mirror", title = "Nine", url = "https://fixture.example/09.mp4?issued=1",

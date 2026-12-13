@@ -8,6 +8,9 @@
     <string name="catalog_search_placeholder">アニメの作品名</string>
     <string name="catalog_search">検索</string>
     <string name="catalog_search_hint">作品名を入力して Bangumi で検索します。</string>
+    <string name="catalog_bangumi_follows">Bangumi</string>
+    <string name="catalog_source_follows">再生元から</string>
+    <string name="catalog_source_follows_empty">再生元からフォローした作品はまだありません。</string>
     <string name="catalog_search_loading">Bangumi で検索中…</string>
     <string name="catalog_search_failed">Bangumi で検索できませんでした。もう一度お試しください。</string>
     <string name="catalog_no_results">該当する作品がありません。</string>

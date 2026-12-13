@@ -77,6 +77,7 @@ internal class KazumiHomeState {
                 subject = selection.subject,
                 episode = null,
                 sourceSwitch = WatchSourceSwitch(selection, position, session.playRequested),
+                initialQuery = selection.title.takeIf { selection.subject == null },
             ),
         )
     }
@@ -97,6 +98,7 @@ internal fun KazumiHome(session: PlaybackSession, state: KazumiHomeState) {
     val appContext = LocalContext.current.applicationContext
     val source = remember(appContext) { createCatalogDataSource(appContext) }
     val discoverCache = remember(appContext) { DiskDiscoverCache(appContext) }
+    val sourceFollows = remember(appContext) { SourceFollows(appContext) }
     val webDav = source as? WebDavSync
     SideEffect { session.enableQaTracing(appContext) }
     DisposableEffect(source) {
@@ -116,7 +118,7 @@ internal fun KazumiHome(session: PlaybackSession, state: KazumiHomeState) {
     val episodeTitle: (WatchSelection) -> String = { selection ->
         appContext.getString(
             R.string.watch_now_playing,
-            selection.subject.titleForLanguage(locale.language),
+            selection.subject?.titleForLanguage(locale.language) ?: selection.title,
             selection.episode.title,
         )
     }
@@ -183,6 +185,7 @@ internal fun KazumiHome(session: PlaybackSession, state: KazumiHomeState) {
             pane.request,
             source,
             state.playback::awaitSavedProgress,
+            sourceFollows = sourceFollows,
             onBack = {
                 state.playback.setSourcePickerOpen(false)
                 state.pane = if (pane.request.sourceSwitch == null) KazumiPane.Catalog else KazumiPane.Player
@@ -196,6 +199,7 @@ internal fun KazumiHome(session: PlaybackSession, state: KazumiHomeState) {
             state.library,
             source,
             discoverCache = discoverCache,
+            sourceFollows = sourceFollows,
             awaitSavedProgress = state.playback::awaitSavedProgress,
             onResume = openPlayback,
             onOpenHistory = {
@@ -220,6 +224,7 @@ private fun CatalogPage(
     library: CatalogLibraryPresenter,
     source: CatalogDataSource,
     discoverCache: DiscoverCache,
+    sourceFollows: SourceFollows,
     awaitSavedProgress: suspend () -> Unit,
     onResume: (WatchPlayback) -> Boolean,
     onOpenHistory: () -> Unit,
@@ -244,7 +249,7 @@ private fun CatalogPage(
             ensureActive()
         }
     }
-    LaunchedEffect(library.section, source) {
+    LaunchedEffect(library.section, library.showSourceFollows, source) {
         when (library.section) {
             CatalogSection.Discover -> {
                 if (!library.discovery.loaded) library.discover(scope, source, refresh = true, cache = discoverCache)
@@ -252,7 +257,7 @@ private fun CatalogPage(
             }
             CatalogSection.Search -> Unit
             CatalogSection.Schedule -> if (library.schedule !is LibraryResult.Ready) library.loadSchedule(scope, source)
-            CatalogSection.Collection -> library.loadCollections(scope, source)
+            CatalogSection.Collection -> if (!library.showSourceFollows) library.loadCollections(scope, source)
         }
     }
     LaunchedEffect(readySubject?.id, source) {
@@ -279,6 +284,11 @@ private fun CatalogPage(
     val focus = LocalFocusManager.current
     val canSearch = presenter.query.isNotBlank() && presenter.search != CatalogSearch.Loading
     val selected = presenter.details.selection()
+    val showingSourceFollows = library.section == CatalogSection.Collection && library.showSourceFollows
+    val openSourceSearch: (String?) -> Unit = { initialQuery ->
+        focus.clearFocus()
+        onWatch(WatchRequest(initialQuery = initialQuery))
+    }
     val submit = {
         if (canSearch) {
             focus.clearFocus()
@@ -333,6 +343,7 @@ private fun CatalogPage(
     }
     BoxWithConstraints(Modifier.fillMaxSize().padding(20.dp)) {
         val showRail = maxWidth >= 900.dp
+        val sourceSearchBesideField = maxWidth >= 480.dp
         Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
             if (showRail) {
                 CatalogNavigationRail(
@@ -365,21 +376,30 @@ private fun CatalogPage(
                 }
                 if (picoPlayerOpen) PicoPlayerInputs()
                 when (library.section) {
-                    CatalogSection.Discover -> Unit
-                    CatalogSection.Search -> Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        SearchField(
-                            value = presenter.query,
-                            onValueChange = presenter::editQuery,
-                            onSearch = { submit() },
-                            placeholder = { Text(stringResource(R.string.catalog_search_placeholder)) },
-                            modifier = Modifier.weight(1f),
-                        )
-                        Button(enabled = canSearch, onClick = submit) {
-                            Text(stringResource(R.string.catalog_search))
+                    CatalogSection.Discover -> SourceSearchButton { openSourceSearch(null) }
+                    CatalogSection.Search -> {
+                        val sourceSearchButton: @Composable () -> Unit = {
+                            SourceSearchButton { openSourceSearch(presenter.query.trim()) }
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                SearchField(
+                                    value = presenter.query,
+                                    onValueChange = presenter::editQuery,
+                                    onSearch = { submit() },
+                                    placeholder = { Text(stringResource(R.string.catalog_search_placeholder)) },
+                                    modifier = Modifier.weight(1f),
+                                )
+                                Button(enabled = canSearch, onClick = submit) {
+                                    Text(stringResource(R.string.catalog_search))
+                                }
+                                if (sourceSearchBesideField) sourceSearchButton()
+                            }
+                            if (!sourceSearchBesideField) sourceSearchButton()
                         }
                     }
                     CatalogSection.Schedule -> CatalogWeekdays(library.selectedDay) { day ->
@@ -388,12 +408,27 @@ private fun CatalogPage(
                             library.selectedDay = day
                         }
                     }
-                    CatalogSection.Collection -> CatalogCollectionFilters(library.collectionFilter) {
-                        library.collectionFilter = it
+                    CatalogSection.Collection -> Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        CatalogCollectionTabs(library.showSourceFollows) { showSourceFollows ->
+                            if (showSourceFollows != library.showSourceFollows) {
+                                presenter.clearDetails()
+                                library.showSourceFollows = showSourceFollows
+                            }
+                        }
+                        if (!library.showSourceFollows) {
+                            CatalogCollectionFilters(library.collectionFilter) { library.collectionFilter = it }
+                        }
                     }
                 }
                 BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
-                    if (selected == null) {
+                    if (showingSourceFollows) {
+                        SourceFollowRows(
+                            sourceFollows.entries,
+                            onOpen = { onWatch(WatchRequest(follow = it)) },
+                            onUnfollow = sourceFollows::remove,
+                            onSearch = { openSourceSearch(null) },
+                        )
+                    } else if (selected == null) {
                         results(Modifier.fillMaxSize())
                     } else if (maxWidth >= 700.dp) {
                         Row(
@@ -410,6 +445,19 @@ private fun CatalogPage(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun SourceSearchButton(onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        colors = ButtonDefaults.buttonColors(
+            PicoTheme.colorScheme.fillTertiary,
+            PicoTheme.colorScheme.labelPrimary,
+        ),
+    ) {
+        Text(stringResource(R.string.watch_search_sources))
     }
 }
 

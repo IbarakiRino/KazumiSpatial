@@ -39,6 +39,7 @@ internal class CatalogLibraryPresenter(weekday: Long) {
         private set
     var collection by mutableStateOf<LibraryResult<List<CatalogCollectionEntry>>>(LibraryResult.Idle)
         private set
+    var showSourceFollows by mutableStateOf(false)
     var continueWatching by mutableStateOf<List<WatchHistoryEntry>>(emptyList())
         private set
     var status by mutableStateOf<LibraryResult<Long>>(LibraryResult.Idle)
@@ -93,7 +94,7 @@ internal class CatalogLibraryPresenter(weekday: Long) {
                 source.history().also { ensureActive() }
                     .sortedByDescending(WatchHistoryEntry::updatedAtMs)
                     .filter { it.positionMs > 0 }
-                    .distinctBy { it.selection.subject.id }
+                    .distinctBy { it.subject.id }
                     .take(3)
             } catch (_: Exception) {
                 ensureActive()

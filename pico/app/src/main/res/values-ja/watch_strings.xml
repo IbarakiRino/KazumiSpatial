@@ -7,6 +7,15 @@
     <string name="catalog_no_episodes">Bangumi にエピソードの詳細がありません。</string>
     <string name="catalog_episode_label">%1$s · %2$s</string>
     <string name="watch_find_sources">再生元を探す</string>
+    <string name="watch_search_sources">再生元を検索</string>
+    <string name="watch_source_search_placeholder">作品名またはキーワード</string>
+    <string name="watch_search_rule_selection">検索ルール · %1$d／%2$d 件</string>
+    <string name="watch_select_search_rules">検索に使うルールを選択</string>
+    <string name="watch_apply_search_rules">適用</string>
+    <string name="watch_select_rule_hint">検索するルールを1つ以上選択してください。</string>
+    <string name="watch_follow_source">フォロー</string>
+    <string name="watch_unfollow_source">フォロー解除</string>
+    <string name="watch_follow_rule_unavailable">この作品を開くには、再生元のルールを有効にするかインポートしてください。</string>
     <string name="watch_back">戻る</string>
     <string name="watch_requested_episode">%1$s を検索しています。再生元のエピソード一覧で確認してください。</string>
     <string name="watch_loading_rules">ルールを読み込み中…</string>

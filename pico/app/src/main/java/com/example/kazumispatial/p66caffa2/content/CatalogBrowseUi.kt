@@ -172,6 +172,16 @@ internal fun CatalogWeekdays(selected: Long, onSelect: (Long) -> Unit) {
 }
 
 @Composable
+internal fun CatalogCollectionTabs(showSourceFollows: Boolean, onSelect: (Boolean) -> Unit) {
+    SegmentChoices(
+        listOf(false, true),
+        showSourceFollows,
+        { if (it) R.string.catalog_source_follows else R.string.catalog_bangumi_follows },
+        onSelect,
+    )
+}
+
+@Composable
 internal fun CatalogCollectionFilters(selected: Long?, onSelect: (Long?) -> Unit) {
     SegmentChoices(
         listOf(null, 1L, 2L, 3L, 4L, 5L),
@@ -345,6 +355,43 @@ internal fun CatalogBrowseResults(
 }
 
 @Composable
+internal fun SourceFollowRows(
+    entries: List<SourceFollow>,
+    onOpen: (SourceFollow) -> Unit,
+    onUnfollow: (SourceFollow) -> Unit,
+    onSearch: () -> Unit,
+) {
+    if (entries.isEmpty()) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            CatalogStateMessage(R.string.catalog_source_follows_empty)
+            Button(onClick = onSearch) { Text(stringResource(R.string.watch_search_sources)) }
+        }
+        return
+    }
+
+    LazyColumn(verticalArrangement = Arrangement.spacedBy(5.dp)) {
+        items(entries, key = SourceFollow::key) { entry ->
+            ListItem(
+                modifier = Modifier.fillMaxWidth().clickable(role = Role.Button, onClick = { onOpen(entry) }),
+                headlineContent = { Text(entry.match.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                supportingContent = { Text(entry.ruleName, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                trailingContent = {
+                    Button(
+                        onClick = { onUnfollow(entry) },
+                        colors = ButtonDefaults.buttonColors(
+                            PicoTheme.colorScheme.fillTertiary,
+                            PicoTheme.colorScheme.labelPrimary,
+                        ),
+                    ) {
+                        Text(stringResource(R.string.watch_unfollow_source))
+                    }
+                },
+            )
+        }
+    }
+}
+
+@Composable
 private fun DiscoverPosters(
     subjects: List<CatalogSubject>,
     selectedId: Long?,
@@ -448,9 +495,9 @@ private fun ContinueWatchingRows(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    CatalogCover(entry.selection.subject.coverUrl, Modifier.size(46.dp, 66.dp))
+                    CatalogCover(entry.subject.coverUrl, Modifier.size(46.dp, 66.dp))
                     Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        Text(localizedCatalogTitle(entry.selection.subject), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(localizedCatalogTitle(entry.subject), maxLines = 1, overflow = TextOverflow.Ellipsis)
                         Text(
                             entry.selection.episode.title,
                             style = PicoTheme.typography.bodySmall,

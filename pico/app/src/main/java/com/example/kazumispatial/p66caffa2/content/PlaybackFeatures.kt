@@ -237,6 +237,11 @@ internal class PlaybackFeatures {
         dismissEpisodePicker()
         danmakuMessage = 0
         val subject = recording.selection.subject
+        if (subject == null) {
+            danmakuJob?.cancel()
+            danmakuMatch = DanmakuMatchState(DanmakuMatchPage.Search, recording.selection.title)
+            return
+        }
         val state = DanmakuMatchState(DanmakuMatchPage.LinkedEpisodes, subject.displayTitle)
         requestDanmakuMatch(state) { state.copy(episodes = suggestDanmakuEpisodes(subject.id)) }
     }
@@ -421,16 +426,22 @@ internal class PlaybackFeatures {
             }
         }
 
-        private val observation = scope.launch {
-            snapshotFlow { session.clock }.collect { clock ->
-                checkpoints.accept(clock, SystemClock.elapsedRealtime())?.let { writes.trySend(it) }
+        private val observation = if (selection.subject != null) {
+            scope.launch {
+                snapshotFlow { session.clock }.collect { clock ->
+                    checkpoints.accept(clock, SystemClock.elapsedRealtime())?.let { writes.trySend(it) }
+                }
             }
+        } else {
+            null
         }
 
         fun finish(): Job {
-            observation.cancel()
-            checkpoints.accept(session.currentClock(), SystemClock.elapsedRealtime(), force = true)
-                ?.let { writes.trySend(it) }
+            if (observation != null) {
+                observation.cancel()
+                checkpoints.accept(session.currentClock(), SystemClock.elapsedRealtime(), force = true)
+                    ?.let { writes.trySend(it) }
+            }
             writes.close()
             return writer
         }
@@ -501,7 +512,7 @@ private suspend fun resolveEpisodePlayback(
 ): WatchPlayback {
     val next = previous.copy(episode = target)
     val media = source.resolveRuleEpisode(next.ruleId, target.url)
-    val position = if (automatic) {
+    val position = if (automatic || next.subject == null) {
         0L
     } else {
         try {

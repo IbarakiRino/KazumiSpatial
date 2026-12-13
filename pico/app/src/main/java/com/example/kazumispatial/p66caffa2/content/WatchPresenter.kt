@@ -28,18 +28,31 @@ internal data class WatchSourceGroup(
     val matches: List<WatchMatch> = emptyList(),
 )
 
-internal class WatchPresenter(private val request: WatchRequest) {
+internal class WatchPresenter(
+    private val request: WatchRequest,
+    initialRuleIds: Set<String>? = null,
+) {
+    val independentSearch = request.subject == null
+
     var step by mutableStateOf(WatchStep.Matches)
         private set
     var rules by mutableStateOf<List<WatchRule>?>(null)
         private set
+    var selectedRuleIds by mutableStateOf(if (independentSearch) initialRuleIds else null)
+        private set
+    val enabledRules: List<WatchRule> get() = rules.orEmpty().filter(WatchRule::enabled)
+    val searchRules: List<WatchRule>
+        get() {
+            val selected = selectedRuleIds
+            return enabledRules.filter { selected == null || it.id in selected }
+        }
     var groups by mutableStateOf<List<WatchSourceGroup>>(emptyList())
         private set
     var searching by mutableStateOf(false)
         private set
     var rule by mutableStateOf<WatchRule?>(null)
         private set
-    var query by mutableStateOf(request.subject.displayTitle.ifBlank { request.subject.title })
+    var query by mutableStateOf(request.initialQuery ?: request.follow?.match?.title ?: request.subject?.displayTitle.orEmpty())
     var match by mutableStateOf<WatchMatch?>(null)
         private set
     var episodes by mutableStateOf<List<WatchEpisode>?>(null)
@@ -62,7 +75,17 @@ internal class WatchPresenter(private val request: WatchRequest) {
     fun loadRules(scope: CoroutineScope, source: CatalogDataSource) {
         runRequest(scope, R.string.watch_rules_failed, source::rules) {
             rules = it
-            search(scope, source)
+            val follow = request.follow
+            if (follow != null) {
+                val savedRule = enabledRules.firstOrNull { rule -> rule.id == follow.ruleId }
+                if (savedRule == null) {
+                    error = R.string.watch_follow_rule_unavailable
+                } else {
+                    chooseMatch(savedRule, follow.match, scope, source)
+                }
+            } else if (shouldSearchAfterLoadingRules()) {
+                search(scope, source)
+            }
         }
     }
 
@@ -71,22 +94,38 @@ internal class WatchPresenter(private val request: WatchRequest) {
         runRequest(scope, R.string.watch_import_failed, { source.importRules(input) }) {
             rules = it
             onImported()
+            if (shouldSearchAfterLoadingRules()) search(scope, source)
+        }
+    }
+
+    private fun shouldSearchAfterLoadingRules() =
+        !independentSearch || request.sourceSwitch != null || searchedQuery.isNotEmpty()
+
+    fun selectSearchRules(ids: Set<String>?, scope: CoroutineScope, source: CatalogDataSource) {
+        if (!independentSearch || selectedRuleIds == ids) return
+        selectedRuleIds = ids
+        if (searchedQuery.isNotEmpty() && searchedQuery == query.trim()) {
             search(scope, source)
+        } else {
+            cancelSearch()
+            searchedQuery = ""
+            groups = emptyList()
         }
     }
 
     fun search(scope: CoroutineScope, source: CatalogDataSource) {
         val term = query.trim()
         if (term.isEmpty()) return
-        val enabled = rules.orEmpty().filter(WatchRule::enabled)
+        val selected = searchRules
+        error = 0
         cancelSearch()
         searchedQuery = term
-        groups = enabled.map { WatchSourceGroup(it) }
-        if (enabled.isNotEmpty()) startSearch(enabled, term, scope, source)
+        groups = selected.map { WatchSourceGroup(it) }
+        if (selected.isNotEmpty()) startSearch(selected, term, scope, source)
     }
 
     fun retryRule(selected: WatchRule, scope: CoroutineScope, source: CatalogDataSource) {
-        if (searching || searchedQuery.isEmpty()) return
+        if (searching || searchedQuery.isEmpty() || groups.none { it.rule.id == selected.id }) return
         updateGroup(WatchSourceGroup(selected))
         startSearch(listOf(selected), searchedQuery, scope, source)
     }
@@ -168,11 +207,17 @@ internal class WatchPresenter(private val request: WatchRequest) {
     ) {
         val selectedRule = rule ?: return
         val selectedMatch = match ?: return
-        val selection = WatchSelection(request.subject, selectedRule.id, selectedMatch.source, episode)
+        val selection = WatchSelection(
+            request.subject,
+            selectedRule.id,
+            selectedMatch.source,
+            episode,
+            request.subject?.displayTitle ?: selectedMatch.title,
+        )
         runRequest(scope, R.string.watch_media_unavailable, {
             val media = source.resolveRuleEpisode(selectedRule.id, episode.url)
             val keepPosition = sourceSwitchPosition(request.sourceSwitch, selection, forceKeepPosition)
-            val startPosition = keepPosition ?: run {
+            val startPosition = keepPosition ?: if (selection.subject == null) 0L else {
                 try {
                     awaitSavedProgress()
                     source.savedPosition(selection)
@@ -228,12 +273,17 @@ internal fun sourceSwitchPosition(
     target: WatchSelection,
     forceKeepPosition: Boolean,
 ): Long? {
-    if (transition == null || transition.positionMs < 0 || transition.previous.subject.id != target.subject.id) return null
+    if (transition == null || transition.positionMs < 0) return null
+    val previousSelection = transition.previous
+    if (previousSelection.subject?.id != target.subject?.id) return null
     if (forceKeepPosition) return transition.positionMs
 
-    val previous = transition.previous.episode
+    val previous = previousSelection.episode
     val next = target.episode
     if (previous.url.isNotBlank() && previous.url == next.url) return transition.positionMs
+    if (target.subject == null && (previousSelection.ruleId != target.ruleId || previousSelection.source != target.source)) {
+        return null
+    }
     val matchingLabel = previous.number == next.number &&
         previous.title.isNotBlank() && previous.title.trim().equals(next.title.trim(), ignoreCase = true)
     return transition.positionMs.takeIf { matchingLabel }

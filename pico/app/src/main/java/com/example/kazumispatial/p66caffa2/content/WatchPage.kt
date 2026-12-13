@@ -1,5 +1,6 @@
 package com.example.kazumispatial.p66caffa2.content
 
+import android.content.Context
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,6 +22,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -28,8 +30,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.core.content.edit
 import com.example.kazumispatial.p66caffa2.R
 import com.pico.spatial.ui.design.Button
+import com.pico.spatial.ui.design.ButtonDefaults
 import com.pico.spatial.ui.design.CircularProgressIndicator
 import com.pico.spatial.ui.design.ListItem
 import com.pico.spatial.ui.design.PicoTheme
@@ -40,23 +44,32 @@ import com.pico.spatial.ui.design.TextField
 import com.pico.spatial.ui.design.icons.PicoIcons
 import com.pico.spatial.ui.design.icons.outlined.ArrowLeft
 
+private const val SOURCE_SEARCH_PREFERENCES = "source_search"
+private const val SEARCH_RULE_IDS = "selected_rule_ids"
+
 @Composable
 internal fun WatchPage(
     request: WatchRequest,
     source: CatalogDataSource,
     awaitSavedProgress: suspend () -> Unit,
+    sourceFollows: SourceFollows,
     onBack: () -> Unit,
     onManageRules: () -> Unit,
     onOpenBuiltInRules: () -> Unit,
     onPlay: (WatchPlayback) -> Boolean,
 ) {
-    val presenter = remember(request) { WatchPresenter(request) }
+    val context = LocalContext.current.applicationContext
+    val preferences = remember(context) { context.getSharedPreferences(SOURCE_SEARCH_PREFERENCES, Context.MODE_PRIVATE) }
+    val presenter = remember(request, preferences) {
+        WatchPresenter(request, preferences.getStringSet(SEARCH_RULE_IDS, null)?.toSet())
+    }
     val scope = rememberCoroutineScope()
     val sourceListState = rememberLazyListState()
     val focus = LocalFocusManager.current
     var importing by remember(presenter) { mutableStateOf(false) }
     var ruleInput by remember(presenter) { mutableStateOf("") }
     var forceKeepPosition by remember(presenter) { mutableStateOf(false) }
+    var editingRules by remember(presenter) { mutableStateOf(false) }
     var expandedSources by rememberSaveable(request) { mutableStateOf(arrayListOf<String>()) }
 
     LaunchedEffect(presenter, source) { presenter.loadRules(scope, source) }
@@ -72,11 +85,20 @@ internal fun WatchPage(
         ) {
             PlayerIconButton(PicoIcons.Outlined.ArrowLeft, R.string.watch_back) {
                 focus.clearFocus()
-                if (presenter.step == WatchStep.Matches) onBack() else presenter.back()
+                when {
+                    editingRules -> editingRules = false
+                    presenter.step == WatchStep.Matches -> onBack()
+                    request.follow != null && presenter.groups.isEmpty() -> onBack()
+                    else -> presenter.back()
+                }
             }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                 Text(
-                    localizedCatalogTitle(request.subject),
+                    when {
+                        editingRules -> stringResource(R.string.watch_select_search_rules)
+                        request.subject != null -> localizedCatalogTitle(request.subject)
+                        else -> stringResource(R.string.watch_search_sources)
+                    },
                     style = PicoTheme.typography.headlineSmall,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
@@ -89,7 +111,7 @@ internal fun WatchPage(
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                request.sourceSwitch?.let {
+                request.sourceSwitch?.takeUnless { editingRules }?.let {
                     val seconds = it.positionMs.coerceAtLeast(0) / 1_000
                     Text(
                         stringResource(R.string.watch_switch_context, it.previous.episode.title, seconds / 60, seconds % 60),
@@ -99,7 +121,7 @@ internal fun WatchPage(
                     )
                 }
             }
-            if (presenter.step == WatchStep.Matches) {
+            if (presenter.step == WatchStep.Matches && !editingRules) {
                 LibraryActionMenu(R.string.watch_source_options, enabled = !presenter.busy) {
                     listOf(
                         R.string.builtin_rules_title to onOpenBuiltInRules,
@@ -108,6 +130,17 @@ internal fun WatchPage(
                     )
                 }
             }
+        }
+        if (editingRules) {
+            WatchSearchRulePicker(presenter.enabledRules, presenter.selectedRuleIds, Modifier.weight(1f)) { ids ->
+                preferences.edit {
+                    if (ids == null) remove(SEARCH_RULE_IDS) else putStringSet(SEARCH_RULE_IDS, ids)
+                }
+                expandedSources = arrayListOf()
+                presenter.selectSearchRules(ids, scope, source)
+                editingRules = false
+            }
+            return@Column
         }
         if (presenter.busy) {
             Row(
@@ -133,15 +166,29 @@ internal fun WatchPage(
 
         when (presenter.step) {
             WatchStep.Matches -> {
-                val hasEnabledRules = presenter.rules?.any(WatchRule::enabled) == true
+                val enabledRuleCount = presenter.enabledRules.size
+                val selectedRuleCount = presenter.searchRules.size
+                val canSearch = !presenter.busy && presenter.query.isNotBlank() && selectedRuleCount > 0
                 val submit = {
-                    if (!presenter.busy && presenter.query.isNotBlank() && hasEnabledRules) {
+                    if (canSearch) {
                         focus.clearFocus()
                         expandedSources = arrayListOf()
                         presenter.search(scope, source)
                     }
                 }
-                if (hasEnabledRules) {
+                if (presenter.independentSearch && enabledRuleCount > 0) {
+                    Button(
+                        enabled = !presenter.busy,
+                        colors = ButtonDefaults.buttonColors(PicoTheme.colorScheme.fillTertiary, PicoTheme.colorScheme.labelPrimary),
+                        onClick = {
+                            focus.clearFocus()
+                            editingRules = true
+                        },
+                    ) {
+                        Text(stringResource(R.string.watch_search_rule_selection, selectedRuleCount, enabledRuleCount))
+                    }
+                }
+                if (enabledRuleCount > 0) {
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -152,17 +199,22 @@ internal fun WatchPage(
                             enabled = !presenter.busy,
                             onValueChange = { presenter.query = it },
                             onSearch = { submit() },
-                            placeholder = { Text(stringResource(R.string.catalog_search_placeholder)) },
+                            placeholder = {
+                                val label = if (presenter.independentSearch) R.string.watch_source_search_placeholder
+                                    else R.string.catalog_search_placeholder
+                                Text(stringResource(label))
+                            },
                             modifier = Modifier.weight(1f),
                         )
                         if (presenter.searching) {
                             Button(onClick = presenter::cancelSearch) { Text(stringResource(R.string.watch_stop_search)) }
                         } else {
-                            Button(enabled = presenter.query.isNotBlank() && !presenter.busy, onClick = submit) {
+                            Button(enabled = canSearch, onClick = submit) {
                                 Text(stringResource(R.string.catalog_search))
                             }
                         }
                     }
+                    if (selectedRuleCount == 0) Text(stringResource(R.string.watch_select_rule_hint))
                 }
                 if (presenter.rules == null && !presenter.busy && !importing) {
                     Button(onClick = { presenter.loadRules(scope, source) }) { Text(stringResource(R.string.catalog_retry)) }
@@ -202,7 +254,7 @@ internal fun WatchPage(
                         }
                     }
                 }
-                if (presenter.rules != null && !hasEnabledRules && !importing) {
+                if (presenter.rules != null && enabledRuleCount == 0 && !importing) {
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text(stringResource(R.string.watch_no_rules))
                         Button(enabled = !presenter.busy, onClick = onOpenBuiltInRules) {
@@ -236,7 +288,15 @@ internal fun WatchPage(
 
             WatchStep.Episodes -> {
                 Text(presenter.match?.title.orEmpty(), style = PicoTheme.typography.titleMedium)
-                if (request.sourceSwitch?.positionMs?.let { it > 0L } == true) {
+                val rule = presenter.rule
+                val match = presenter.match
+                if (presenter.independentSearch && rule != null && match != null) {
+                    val follow = SourceFollow(rule.id, rule.name, match)
+                    val label = if (sourceFollows.contains(follow)) R.string.watch_unfollow_source else R.string.watch_follow_source
+                    Button(onClick = { sourceFollows.toggle(follow) }) { Text(stringResource(label)) }
+                }
+                val switchPosition = request.sourceSwitch?.positionMs ?: 0L
+                if (switchPosition > 0L) {
                     val label = stringResource(R.string.watch_force_keep_position)
                     Row(
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
@@ -273,6 +333,42 @@ internal fun WatchPage(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun WatchSearchRulePicker(
+    rules: List<WatchRule>,
+    selected: Set<String>?,
+    modifier: Modifier,
+    onApply: (Set<String>?) -> Unit,
+) {
+    val enabled = remember(rules) { rules.mapTo(mutableSetOf(), WatchRule::id) }
+    var draft by remember { mutableStateOf(selected) }
+    val checked = draft ?: enabled
+
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Button(onClick = { draft = null }) { Text(stringResource(R.string.settings_rule_select_all)) }
+            Button(onClick = { draft = emptySet() }) { Text(stringResource(R.string.settings_rule_clear_selection)) }
+        }
+        LazyColumn(modifier = Modifier.weight(1f).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            items(rules, key = WatchRule::id) { rule ->
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(rule.name, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                    Switch(
+                        checked = rule.id in checked,
+                        onCheckedChange = { isChecked -> draft = if (isChecked) checked + rule.id else checked - rule.id },
+                        modifier = Modifier.semantics { contentDescription = rule.name },
+                    )
+                }
+            }
+        }
+        Button(onClick = { onApply(draft) }) { Text(stringResource(R.string.watch_apply_search_rules)) }
     }
 }
 

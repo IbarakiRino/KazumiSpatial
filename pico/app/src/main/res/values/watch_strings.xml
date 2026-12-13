@@ -7,6 +7,15 @@
     <string name="catalog_no_episodes">No Bangumi episode details available.</string>
     <string name="catalog_episode_label">%1$s · %2$s</string>
     <string name="watch_find_sources">Find playback sources</string>
+    <string name="watch_search_sources">Search sources</string>
+    <string name="watch_source_search_placeholder">Title or keyword</string>
+    <string name="watch_search_rule_selection">Search rules · %1$d of %2$d</string>
+    <string name="watch_select_search_rules">Choose search rules</string>
+    <string name="watch_apply_search_rules">Apply</string>
+    <string name="watch_select_rule_hint">Choose at least one rule to search.</string>
+    <string name="watch_follow_source">Follow title</string>
+    <string name="watch_unfollow_source">Unfollow</string>
+    <string name="watch_follow_rule_unavailable">Enable or import this title’s source rule to open it.</string>
     <string name="watch_back">Back</string>
     <string name="watch_requested_episode">Looking for %1$s. Match this against the source’s episode list.</string>
     <string name="watch_loading_rules">Loading rules…</string>

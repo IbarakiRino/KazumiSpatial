@@ -111,13 +111,13 @@ internal fun HistoryPage(
         }
     }
 
-    fun confirmRemoval(selection: WatchSelection) {
+    fun confirmRemoval(entry: WatchHistoryEntry) {
         removing = true
         removeFailed = false
         scope.launch {
             try {
                 awaitSavedProgress()
-                val remaining = source.removeHistory(selection.ruleId, selection.subject.id)
+                val remaining = source.removeHistory(entry.selection.ruleId, entry.subject.id)
                 ensureActive()
                 entries = remaining
                 pendingRemoval = null
@@ -166,7 +166,7 @@ internal fun HistoryPage(
         }
         val canSelect = !opening && !loading && !removing && pendingRemoval == null
         LazyColumn(modifier = Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            items(records, key = { it.selection.ruleId + ":" + it.selection.subject.id }) { entry ->
+            items(records, key = { it.selection.ruleId + ":" + it.subject.id }) { entry ->
                 val selection = entry.selection
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Row(
@@ -193,7 +193,7 @@ internal fun HistoryPage(
                                 }
                             },
                             headlineContent = {
-                                Text(localizedCatalogTitle(selection.subject), maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                Text(localizedCatalogTitle(entry.subject), maxLines = 2, overflow = TextOverflow.Ellipsis)
                             },
                             supportingContent = {
                                 val seconds = entry.positionMs.coerceAtLeast(0) / 1_000
@@ -231,7 +231,7 @@ internal fun HistoryPage(
                                 .padding(horizontal = 14.dp, vertical = 10.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            Text(stringResource(R.string.history_confirm_remove, localizedCatalogTitle(selection.subject)))
+                            Text(stringResource(R.string.history_confirm_remove, localizedCatalogTitle(entry.subject)))
                             Row(
                                 modifier = Modifier.align(Alignment.End),
                                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -244,7 +244,7 @@ internal fun HistoryPage(
                                 Button(
                                     enabled = !removing,
                                     colors = ButtonDefaults.buttonColors(Color(0xFFA4262C), Color.White),
-                                    onClick = { confirmRemoval(selection) },
+                                    onClick = { confirmRemoval(entry) },
                                 ) { Text(stringResource(R.string.history_remove)) }
                             }
                         }

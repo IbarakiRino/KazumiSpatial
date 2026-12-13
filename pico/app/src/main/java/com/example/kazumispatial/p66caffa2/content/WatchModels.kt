@@ -35,9 +35,11 @@ internal data class WatchEpisode(
 internal data class WatchMedia(val url: String, val isHls: Boolean, val userAgent: String?, val referer: String?)
 
 internal data class WatchRequest(
-    val subject: CatalogSubject,
-    val episode: CatalogEpisode?,
+    val subject: CatalogSubject? = null,
+    val episode: CatalogEpisode? = null,
     val sourceSwitch: WatchSourceSwitch? = null,
+    val initialQuery: String? = null,
+    val follow: SourceFollow? = null,
 )
 
 internal data class WatchSourceSwitch(
@@ -47,10 +49,11 @@ internal data class WatchSourceSwitch(
 )
 
 internal data class WatchSelection(
-    val subject: CatalogSubject,
+    val subject: CatalogSubject?,
     val ruleId: String,
     val source: String,
     val episode: WatchEpisode,
+    val title: String = subject?.displayTitle.orEmpty(),
 )
 
 internal data class WatchPlayback(
@@ -61,7 +64,9 @@ internal data class WatchPlayback(
     val startPlaying: Boolean = true,
 )
 
-internal data class WatchHistoryEntry(val selection: WatchSelection, val positionMs: Long, val updatedAtMs: Long)
+internal data class WatchHistoryEntry(val selection: WatchSelection, val positionMs: Long, val updatedAtMs: Long) {
+    val subject: CatalogSubject get() = checkNotNull(selection.subject)
+}
 
 internal data class DanmakuCue(val timeMs: Long, val kind: Long, val colorArgb: Long, val text: String)
 

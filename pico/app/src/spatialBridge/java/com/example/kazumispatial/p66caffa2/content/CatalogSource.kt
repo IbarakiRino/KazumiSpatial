@@ -179,11 +179,14 @@ private class FlutterCatalogDataSource(
         runtime.request(timeoutMs = null) { this.removeHistory(ruleId, subjectId) }
             .map(SpatialWatchHistory::toWatchHistoryEntry)
 
-    override suspend fun savedPosition(selection: WatchSelection): Long =
-        runtime.request { this.savedPosition(selection.toSpatialSelection()) }
+    override suspend fun savedPosition(selection: WatchSelection): Long {
+        val spatialSelection = selection.toSpatialSelection() ?: return 0L
+        return runtime.request { this.savedPosition(spatialSelection) }
+    }
 
     override suspend fun saveProgress(selection: WatchSelection, positionMs: Long, durationMs: Long) {
-        runtime.request { this.saveProgress(selection.toSpatialSelection(), positionMs, durationMs) }
+        val spatialSelection = selection.toSpatialSelection() ?: return
+        runtime.request { this.saveProgress(spatialSelection, positionMs, durationMs) }
     }
 
     override suspend fun playerPreferences(): PlayerPreferences =
@@ -276,15 +279,18 @@ private fun SpatialPlaybackSelection.toWatchSelection() = WatchSelection(
     episode = episode.toWatchEpisode(),
 )
 
-private fun WatchSelection.toSpatialSelection() = SpatialPlaybackSelection(
-    subject = subject.toSpatialSubject(),
-    ruleId = ruleId,
-    source = source,
-    episode = SpatialRuleEpisode(
-        road = episode.road,
-        title = episode.title,
-        url = episode.url,
-        roadIndex = episode.roadIndex,
-        number = episode.number,
-    ),
-)
+private fun WatchSelection.toSpatialSelection(): SpatialPlaybackSelection? =
+    subject?.let {
+        SpatialPlaybackSelection(
+            subject = it.toSpatialSubject(),
+            ruleId = ruleId,
+            source = source,
+            episode = SpatialRuleEpisode(
+                road = episode.road,
+                title = episode.title,
+                url = episode.url,
+                roadIndex = episode.roadIndex,
+                number = episode.number,
+            ),
+        )
+    }

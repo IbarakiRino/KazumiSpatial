@@ -161,7 +161,7 @@ private fun DanmakuMatchMenu(
         }
         item {
             Text(
-                stringResource(R.string.danmaku_watch_context, selection.subject.displayTitle, selection.episode.title),
+                stringResource(R.string.danmaku_watch_context, selection.title, selection.episode.title),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )

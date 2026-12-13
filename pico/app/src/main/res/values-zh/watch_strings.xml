@@ -7,6 +7,15 @@
     <string name="catalog_no_episodes">暂无可用的 Bangumi 分集资料。</string>
     <string name="catalog_episode_label">%1$s · %2$s</string>
     <string name="watch_find_sources">查找播放源</string>
+    <string name="watch_search_sources">片源搜索</string>
+    <string name="watch_source_search_placeholder">输入片名或关键词</string>
+    <string name="watch_search_rule_selection">搜索规则 · 已选 %1$d／%2$d</string>
+    <string name="watch_select_search_rules">选择参与搜索的规则</string>
+    <string name="watch_apply_search_rules">应用</string>
+    <string name="watch_select_rule_hint">请选择至少一条规则再搜索。</string>
+    <string name="watch_follow_source">追番</string>
+    <string name="watch_unfollow_source">取消追番</string>
+    <string name="watch_follow_rule_unavailable">请启用或导入这部作品的片源规则后再打开。</string>
     <string name="watch_back">返回</string>
     <string name="watch_requested_episode">正在查找 %1$s，请与播放源的分集核对。</string>
     <string name="watch_loading_rules">正在加载规则…</string>

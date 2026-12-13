@@ -21,6 +21,89 @@ class WatchPresenterTest {
     private val playable = WatchMedia(episode.url, true, null, null)
 
     @Test
+    fun sourceSearchWaitsForSubmissionAndQueriesOnlySelectedEnabledRules() = runBlocking {
+        val other = WatchRule("other", "Other")
+        val disabled = WatchRule("disabled", "Disabled", enabled = false)
+        val presenter = WatchPresenter(WatchRequest(initialQuery = "  Only on a source  "), setOf(rule.id, disabled.id))
+        val searches = mutableListOf<Pair<String, String>>()
+        val source = object : CatalogDataSourceStub() {
+            override suspend fun rules() = listOf(rule, other, disabled)
+            override suspend fun searchRule(ruleId: String, query: String): List<WatchMatch> {
+                searches += ruleId to query
+                return listOf(match)
+            }
+        }
+
+        presenter.loadRules(this, source)
+        awaitState { !presenter.busy }
+        assertTrue(searches.isEmpty())
+        presenter.search(this, source)
+        awaitState { !presenter.searching }
+        assertEquals(listOf(rule.id to "Only on a source"), searches)
+
+        presenter.selectSearchRules(emptySet(), this, source)
+        assertTrue(presenter.groups.isEmpty())
+        assertEquals(1, searches.size)
+        presenter.selectSearchRules(null, this, source)
+        awaitState { !presenter.searching }
+        assertEquals(listOf(rule.id, other.id), presenter.groups.map { it.rule.id })
+        assertEquals(setOf(rule.id, other.id), searches.drop(1).map { it.first }.toSet())
+        assertEquals(3, searches.size)
+    }
+
+    @Test
+    fun followedResultOpensTheSavedRuleAndPlaysWithoutReadingBangumiHistory() = runBlocking {
+        val follow = SourceFollow(rule.id, rule.name, match)
+        val presenter = WatchPresenter(WatchRequest(follow = follow), initialRuleIds = emptySet())
+        var chosen: WatchPlayback? = null
+        var bookmarkReads = 0
+        var historyWaits = 0
+        val source = object : CatalogDataSourceStub() {
+            override suspend fun rules() = listOf(rule)
+            override suspend fun ruleEpisodes(ruleId: String, source: String): List<WatchEpisode> {
+                assertEquals(follow.ruleId, ruleId)
+                assertEquals(follow.match.source, source)
+                return listOf(episode)
+            }
+            override suspend fun resolveRuleEpisode(ruleId: String, episodeUrl: String) = playable
+            override suspend fun savedPosition(selection: WatchSelection): Long {
+                bookmarkReads++
+                return 50_000L
+            }
+        }
+
+        presenter.loadRules(this, source)
+        awaitState { presenter.episodes != null && !presenter.busy }
+        assertEquals(WatchStep.Episodes, presenter.step)
+        assertTrue(presenter.groups.isEmpty())
+        presenter.play(episode, this, source, awaitSavedProgress = { historyWaits++ }) {
+            chosen = it
+            true
+        }
+        awaitState { !presenter.busy }
+
+        val selection = WatchSelection(null, rule.id, match.source, episode, match.title)
+        assertEquals(WatchPlayback(playable, selection, 0L, listOf(episode)), chosen)
+        assertEquals(0, bookmarkReads)
+        assertEquals(0, historyWaits)
+    }
+
+    @Test
+    fun disabledFollowedRuleLeavesTheTitleAvailableForSearch() = runBlocking {
+        val presenter = WatchPresenter(WatchRequest(follow = SourceFollow(rule.id, rule.name, match)))
+        val source = object : CatalogDataSourceStub() {
+            override suspend fun rules() = listOf(rule.copy(enabled = false))
+        }
+
+        presenter.loadRules(this, source)
+        awaitState { !presenter.busy }
+        assertEquals(WatchStep.Matches, presenter.step)
+        assertEquals(match.title, presenter.query)
+        assertEquals(R.string.watch_follow_rule_unavailable, presenter.error)
+        assertNull(presenter.episodes)
+    }
+
+    @Test
     fun automaticallySearchesAndPlaysOnlyTheExplicitlySelectedEpisode() = runBlocking {
         val presenter = WatchPresenter(WatchRequest(subject, CatalogEpisode(99, "02", "Two")))
         var selected: WatchPlayback? = null

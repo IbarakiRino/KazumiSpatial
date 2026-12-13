@@ -8,6 +8,9 @@
     <string name="catalog_search_placeholder">输入番剧名称</string>
     <string name="catalog_search">搜索</string>
     <string name="catalog_search_hint">输入名称搜索 Bangumi。</string>
+    <string name="catalog_bangumi_follows">Bangumi</string>
+    <string name="catalog_source_follows">片源追番</string>
+    <string name="catalog_source_follows_empty">还没有从片源追番的作品。</string>
     <string name="catalog_search_loading">正在搜索 Bangumi…</string>
     <string name="catalog_search_failed">Bangumi 搜索失败，请重试。</string>
     <string name="catalog_no_results">没有匹配的番剧。</string>
